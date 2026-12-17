@@ -301,7 +301,7 @@ export function HomeClient({ initialData }: { initialData?: HomeInitialData }) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button
                     type="submit"
                     className="cs-pill-sun group inline-flex items-center gap-3 py-2 pl-6 pr-2 text-sm font-bold shadow-xs"
@@ -312,12 +312,10 @@ export function HomeClient({ initialData }: { initialData?: HomeInitialData }) {
                     </span>
                   </button>
 
-                  <Link
-                    href="/ai-assistant"
-                    className="cs-pill-coral inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold shadow-xs"
-                  >
-                    Try AI Health Triage
-                  </Link>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-muted)]">
+                    <BadgeCheck className="h-4 w-4 text-[#68b96a]" />
+                    BMDC-verified doctors • Instant slot lock
+                  </span>
                 </div>
               </form>
             </motion.div>

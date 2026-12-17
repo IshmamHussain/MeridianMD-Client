@@ -101,6 +101,12 @@ function AdminDashboardInner() {
     doctorId: string,
     payload: { verificationStatus?: 'Approved' | 'Rejected' | 'Pending'; isVerified?: boolean; featured?: boolean }
   ) => {
+    const prevDocs = doctors;
+    const prevInspect = inspectDoctor;
+    setDoctors((prev) => prev.map((d) => (d.id === doctorId ? { ...d, ...payload } : d)));
+    if (inspectDoctor?.id === doctorId) {
+      setInspectDoctor((prev) => (prev ? { ...prev, ...payload } : null));
+    }
     try {
       const res = await apiFetch<{ doctor: Partial<Doctor>; message: string }>(
         `/api/admin/doctors/${doctorId}/verify`,
@@ -112,32 +118,38 @@ function AdminDashboardInner() {
       }
       toast.success(res.message);
     } catch (err) {
+      setDoctors(prevDocs);
+      setInspectDoctor(prevInspect);
       toast.error(err instanceof Error ? err.message : 'Verification update failed.');
     }
   };
 
   const handleSuspendDoctor = async (doctorId: string, isSuspended: boolean) => {
+    const prevDocs = doctors;
+    setDoctors((prev) => prev.map((d) => (d.id === doctorId ? { ...d, isSuspended } : d)));
     try {
       const res = await apiFetch<{ message: string }>(`/api/admin/doctors/${doctorId}/suspend`, {
         method: 'PATCH',
         body: JSON.stringify({ isSuspended }),
       });
-      setDoctors((prev) => prev.map((d) => (d.id === doctorId ? { ...d, isSuspended } : d)));
       toast.success(res.message);
     } catch (err) {
+      setDoctors(prevDocs);
       toast.error(err instanceof Error ? err.message : 'Suspension update failed.');
     }
   };
 
   const handleUpdateUserRole = async (userId: string, updates: { role?: UserRole; isSuspended?: boolean }) => {
+    const prevUsers = users;
+    setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, ...updates } : u)));
     try {
       const res = await apiFetch<{ message: string }>(`/api/admin/users/${userId}/role`, {
         method: 'PATCH',
         body: JSON.stringify(updates),
       });
-      setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, ...updates } : u)));
       toast.success(res.message);
     } catch (err) {
+      setUsers(prevUsers);
       toast.error(err instanceof Error ? err.message : 'Could not update user.');
     }
   };

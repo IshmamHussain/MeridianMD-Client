@@ -172,6 +172,14 @@ function OperatorDashboardInner() {
   };
 
   const handleUpdateStatus = async (apptId: string, status: Appointment['status'], attended?: boolean) => {
+    const prevList = appointments;
+    setAppointments((prev) =>
+      prev.map((a) =>
+        a.id === apptId
+          ? { ...a, status, ...(typeof attended === 'boolean' ? { attended } : {}) }
+          : a
+      )
+    );
     try {
       const res = await apiFetch<{ appointment: Appointment; message: string }>(`/api/appointments/${apptId}/status`, {
         method: 'PATCH',
@@ -180,6 +188,7 @@ function OperatorDashboardInner() {
       setAppointments((prev) => prev.map((a) => (a.id === apptId ? res.appointment : a)));
       toast.success(res.message);
     } catch (err) {
+      setAppointments(prevList);
       toast.error(err instanceof Error ? err.message : 'Unable to update appointment status.');
     }
   };

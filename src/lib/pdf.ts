@@ -1,12 +1,12 @@
 'use client';
 
-import { jsPDF } from 'jspdf';
 import type { Appointment, PaymentRecord } from './types';
 
-export function downloadConsultationInvoicePdf(
+export async function downloadConsultationInvoicePdf(
   appointment: Partial<Appointment>,
   payment?: Partial<PaymentRecord> | null
 ) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 
@@ -140,9 +140,10 @@ export function downloadConsultationInvoicePdf(
   doc.save(`MeridianMD-Invoice-${fileRef}.pdf`);
 }
 
-export function downloadPrescriptionPdf(appointment: Appointment) {
+export async function downloadPrescriptionPdf(appointment: Appointment) {
   if (!appointment.prescription) return;
   const rx = appointment.prescription;
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 

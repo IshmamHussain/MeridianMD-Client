@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
@@ -119,7 +120,7 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-interface PublicMetrics {
+export interface PublicMetrics {
   totalConsultations: number;
   verifiedSpecialists: number;
   departmentsCount: number;
@@ -127,25 +128,37 @@ interface PublicMetrics {
   averageRating: number;
 }
 
-export function HomeClient() {
+export interface HomeInitialData {
+  featuredDoctors: Doctor[];
+  departments: Department[];
+  cities: string[];
+  metrics: PublicMetrics;
+  testimonials: ReviewItem[];
+}
+
+export function HomeClient({ initialData }: { initialData?: HomeInitialData }) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [cityQuery, setCityQuery] = useState('');
-  const [featuredDoctors, setFeaturedDoctors] = useState<Doctor[]>([]);
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [cities, setCities] = useState<string[]>([]);
-  const [metrics, setMetrics] = useState<PublicMetrics>({
-    totalConsultations: 10428,
-    verifiedSpecialists: 8,
-    departmentsCount: 6,
-    satisfactionRate: 98.4,
-    averageRating: 4.9,
-  });
-  const [testimonials, setTestimonials] = useState<ReviewItem[]>([]);
+  const [featuredDoctors, setFeaturedDoctors] = useState<Doctor[]>(initialData?.featuredDoctors || []);
+  const [departments, setDepartments] = useState<Department[]>(initialData?.departments || []);
+  const [cities, setCities] = useState<string[]>(initialData?.cities || []);
+  const [metrics, setMetrics] = useState<PublicMetrics>(
+    initialData?.metrics || {
+      totalConsultations: 10428,
+      verifiedSpecialists: 8,
+      departmentsCount: 6,
+      satisfactionRate: 98.4,
+      averageRating: 4.9,
+    }
+  );
+  const [testimonials, setTestimonials] = useState<ReviewItem[]>(initialData?.testimonials || []);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const hasServerSeed = Boolean(initialData && (initialData.featuredDoctors.length > 0 || initialData.departments.length > 0));
+  const [loading, setLoading] = useState(!hasServerSeed);
 
   useEffect(() => {
+    if (hasServerSeed) return;
     let mounted = true;
     (async () => {
       try {
@@ -170,7 +183,7 @@ export function HomeClient() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [hasServerSeed]);
 
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -333,10 +346,13 @@ export function HomeClient() {
                   className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece6d5]"
                   style={{ clipPath: 'url(#meridian-hero-pebble)' }}
                 >
-                  <img
+                  <Image
                     src="/images/hero-consultation.png"
                     alt="MeridianMD specialist consulting warmly with a patient"
-                    className="h-full w-full object-cover object-center"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 540px"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>

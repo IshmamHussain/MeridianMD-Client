@@ -54,8 +54,8 @@ export function DashboardShell({
   if (loading || !user || !allowedRoles.includes(user.role)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--color-canvas)]">
-        <div className="cs-surface rounded-2xl px-6 py-4 text-sm font-medium text-[var(--color-muted)]">
-          Verifying CareSync session...
+        <div className="cs-surface rounded-full px-6 py-3 text-sm font-medium text-[var(--color-muted)]">
+          Verifying MeridianMD session...
         </div>
       </div>
     );
@@ -67,41 +67,41 @@ export function DashboardShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0e3f3b] text-[#eef5f3] dark:bg-[#081211]">
+    <div className="flex h-full flex-col justify-between bg-[#1f2620] text-[#f3efe4] dark:bg-[#0e140f]">
       <div>
-        <div className="flex items-center justify-between border-b border-white/12 px-5 py-5">
-          <Link href="/" className="[&_span]:!text-white [&_span+span]:!text-[#a9cbc5]">
-            <CareSyncLogo />
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+          <Link href="/">
+            <CareSyncLogo inverted />
           </Link>
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
-            className="rounded-lg p-1 text-white/75 hover:bg-white/10 lg:hidden"
+            className="rounded-full p-1 text-white/75 hover:bg-white/10 lg:hidden"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-b border-white/12 px-5 py-4">
+        <div className="border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-3">
             {user.image ? (
-              <img src={user.image} alt={user.name} className="h-10 w-10 rounded-xl border border-white/20 object-cover" />
+              <img src={user.image} alt={user.name} className="h-10 w-10 rounded-full border border-white/20 object-cover" />
             ) : (
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-sm font-bold text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#68b96a] text-sm font-bold text-[#141a15]">
                 {user.name.slice(0, 2).toUpperCase()}
               </span>
             )}
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-              <p className="truncate text-[11px] uppercase tracking-wider text-[#2dd4bf]">
+              <p className="truncate text-sm font-bold text-white">{user.name}</p>
+              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#8ed462]">
                 {user.role === 'operator' ? 'Specialist Portal' : user.role === 'admin' ? 'Admin Control' : 'Patient Portal'}
               </p>
             </div>
           </div>
         </div>
 
-        <nav className="space-y-1 p-3" aria-label="Dashboard sections">
+        <nav className="space-y-1.5 p-3" aria-label="Dashboard sections">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -113,18 +113,18 @@ export function DashboardShell({
                   onTabChange(item.id);
                   setDrawerOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded-full px-4 py-2.5 text-left text-sm font-semibold transition-colors ${
                   active
-                    ? 'bg-white/15 text-white ring-1 ring-[#eda060]/60'
-                    : 'text-[#bdd6d1] hover:bg-white/8 hover:text-white'
+                    ? 'bg-[#68b96a] text-[#141a15]'
+                    : 'text-[#c9d1c6] hover:bg-white/8 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className={`h-4 w-4 ${active ? 'text-[#2dd4bf]' : 'text-[#9abcb5]'}`} />
+                  <Icon className={`h-4 w-4 ${active ? 'text-[#141a15]' : 'text-[#8ed462]'}`} />
                   {item.label}
                 </span>
                 {typeof item.badge === 'number' && item.badge > 0 && (
-                  <span className="tabular-mono rounded-full bg-[#eda060] px-2 py-0.5 text-[10px] font-bold text-[#0c1d1b]">
+                  <span className="tabular-mono rounded-full bg-[#f5e211] px-2 py-0.5 text-[10px] font-bold text-[#2c2e2a]">
                     {item.badge}
                   </span>
                 )}
@@ -134,17 +134,17 @@ export function DashboardShell({
         </nav>
       </div>
 
-      <div className="space-y-1 border-t border-white/12 p-3">
+      <div className="space-y-1 border-t border-white/10 p-3">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#bdd6d1] hover:bg-white/8 hover:text-white"
+          className="flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium text-[#c9d1c6] hover:bg-white/8 hover:text-white"
         >
           <Home className="h-4 w-4" />
           Return to Site
         </Link>
         <Link
           href="/profile"
-          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#bdd6d1] hover:bg-white/8 hover:text-white"
+          className="flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium text-[#c9d1c6] hover:bg-white/8 hover:text-white"
         >
           <UserCog className="h-4 w-4" />
           Profile Settings
@@ -152,7 +152,7 @@ export function DashboardShell({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-xs font-medium text-rose-300 hover:bg-rose-950/40"
+          className="flex w-full items-center gap-2.5 rounded-full px-4 py-2 text-left text-xs font-medium text-[#ff8270] hover:bg-rose-950/40"
         >
           <LogOut className="h-4 w-4" />
           Sign Out
@@ -163,12 +163,10 @@ export function DashboardShell({
 
   return (
     <div className="flex min-h-screen bg-[var(--color-canvas)]">
-      {/* Desktop Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-68 shrink-0 border-r border-[var(--color-border)] lg:block">
         {sidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="w-72 shrink-0">{sidebarContent}</div>
@@ -176,14 +174,13 @@ export function DashboardShell({
         </div>
       )}
 
-      {/* Main Operate Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)]/92 px-4 py-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-border)] text-[var(--color-ink)] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-ink)] lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
@@ -198,14 +195,14 @@ export function DashboardShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
               aria-label="Toggle color theme"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-[var(--color-copper)]" /> : <Moon className="h-4 w-4" />}
+              {theme === 'dark' ? <Sun className="h-4 w-4 text-[#f5e211]" /> : <Moon className="h-4 w-4" />}
             </button>
             <Link
               href="/specialists"
-              className="hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)] sm:inline-block"
+              className="hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-4 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)] sm:inline-block"
             >
               Find Specialists
             </Link>

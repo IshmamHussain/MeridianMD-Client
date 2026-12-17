@@ -10,7 +10,6 @@ import {
   LogOut,
   Menu,
   Moon,
-  Sparkles,
   Sun,
   UserCog,
   X,
@@ -24,7 +23,7 @@ const NAV_LINKS = [
   { href: '/specialists', label: 'Find Specialists' },
   { href: '/clinics', label: 'Clinics & Departments' },
   { href: '/how-it-works', label: 'How It Works' },
-  { href: '/ai-assistant', label: 'AI Health Assistant', highlight: true },
+  { href: '/ai-assistant', label: 'AI Health Assistant' },
 ];
 
 function roleBadgeLabel(role: string) {
@@ -33,7 +32,7 @@ function roleBadgeLabel(role: string) {
   return 'Patient';
 }
 
-export function Navbar() {
+export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, loading, logout, getDashboardPath } = useAuth();
@@ -44,7 +43,7 @@ export function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 14);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -74,16 +73,18 @@ export function Navbar() {
         ? '/dashboard/admin?tab=doctors'
         : '/dashboard/patient?tab=appointments';
 
+  const isTransparent = overlay && !scrolled && !menuOpen;
+
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? 'border-b border-[var(--color-border)] bg-[var(--color-surface)]/92 backdrop-blur-md'
-          : 'border-b border-transparent bg-[var(--color-canvas)]/88 backdrop-blur-xs'
+        isTransparent
+          ? 'border-b border-transparent bg-transparent'
+          : 'border-b border-[var(--color-border)] bg-[var(--color-canvas)]/94 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="shrink-0 focus-visible:rounded-xl">
+      <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="shrink-0 focus-visible:rounded-full">
           <CareSyncLogo />
         </Link>
 
@@ -94,13 +95,12 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-[var(--color-pine-soft)] text-[var(--color-pine)] font-semibold'
-                    : 'text-[var(--color-muted)] hover:bg-[var(--color-canvas-deep)] hover:text-[var(--color-ink)]'
+                    ? 'bg-[var(--color-surface-elevated)] font-semibold text-[var(--color-ink)] ring-1 ring-[var(--color-border)]'
+                    : 'text-[var(--color-ink)]/80 hover:bg-[var(--color-surface)]/70 hover:text-[var(--color-ink)]'
                 }`}
               >
-                {link.highlight && <Sparkles className="h-3.5 w-3.5 text-[var(--color-copper)]" />}
                 {link.label}
               </Link>
             );
@@ -111,26 +111,26 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-deep)]"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to night mode'}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-elevated)] dark:border-[var(--color-border)]"
+            aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-[var(--color-copper)]" /> : <Moon className="h-4 w-4" />}
+            {theme === 'dark' ? <Sun className="h-4 w-4 text-[#f5e211]" /> : <Moon className="h-4 w-4" />}
           </button>
 
           {loading ? (
-            <div className="h-10 w-28 animate-pulse rounded-xl bg-[var(--color-canvas-deep)]" />
+            <div className="h-10 w-28 animate-pulse rounded-full bg-[var(--color-canvas-deep)]" />
           ) : !user ? (
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="hidden items-center gap-2.5 sm:flex">
               <Link
                 href="/login"
-                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-deep)]"
+                className="rounded-full border border-[#2c2e2a] bg-transparent px-5 py-2 text-sm font-semibold text-[#2c2e2a] transition-colors hover:bg-[#2c2e2a]/10 dark:border-[var(--color-ink)] dark:text-[var(--color-ink)]"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="cs-btn-primary rounded-xl px-4 py-2 text-sm font-semibold shadow-xs"
+                className="rounded-full bg-[#2c2e2a] px-5 py-2 text-sm font-semibold text-[#faf7ee] transition-transform hover:-translate-y-0.5 dark:bg-[#f5e211] dark:text-[#2c2e2a]"
               >
                 Register
               </Link>
@@ -140,25 +140,21 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="flex items-center gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-1.5 pl-1.5 pr-3 transition-colors hover:border-[var(--color-border-strong)]"
+                className="flex items-center gap-2.5 rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)] py-1 pl-1.5 pr-3.5 transition-colors hover:border-[#2c2e2a]/50 dark:border-[var(--color-border)]"
                 aria-expanded={dropdownOpen}
               >
                 {user.image ? (
-                  <img
-                    src={user.image}
-                    alt={user.name}
-                    className="h-8 w-8 rounded-lg object-cover"
-                  />
+                  <img src={user.image} alt={user.name} className="h-8 w-8 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-pine)] text-xs font-bold text-white dark:bg-[#2dd4bf] dark:text-[#071917]">
-                    {user.name?.slice(0, 2).toUpperCase() || 'CS'}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2c2e2a] text-xs font-bold text-[#faf7ee] dark:bg-[#8ed462] dark:text-[#141a15]">
+                    {user.name?.slice(0, 2).toUpperCase() || 'MD'}
                   </span>
                 )}
                 <span className="hidden text-left sm:block">
-                  <span className="block max-w-[120px] truncate text-xs font-semibold text-[var(--color-ink)]">
+                  <span className="block max-w-[120px] truncate text-xs font-bold text-[var(--color-ink)]">
                     {user.name}
                   </span>
-                  <span className="inline-block rounded bg-[var(--color-pine-soft)] px-1.5 py-0.2 text-[10px] font-semibold text-[var(--color-pine)]">
+                  <span className="inline-block rounded-full bg-[#e3f2df] px-1.5 text-[10px] font-bold text-[#226036] dark:bg-[#1f3322] dark:text-[#8ed462]">
                     {roleBadgeLabel(user.role)}
                   </span>
                 </span>
@@ -166,16 +162,16 @@ export function Navbar() {
               </button>
 
               {dropdownOpen && (
-                <div className="cs-surface absolute right-0 mt-2 w-60 rounded-2xl p-2 shadow-xl">
-                  <div className="border-b border-[var(--color-border)] px-3 py-2.5">
-                    <p className="truncate text-sm font-semibold text-[var(--color-ink)]">{user.name}</p>
+                <div className="cs-surface absolute right-0 mt-2 w-60 rounded-3xl p-2 shadow-xl">
+                  <div className="border-b border-[var(--color-border)] px-3.5 py-2.5">
+                    <p className="truncate text-sm font-bold text-[var(--color-ink)]">{user.name}</p>
                     <p className="truncate text-xs text-[var(--color-muted)]">{user.email}</p>
                   </div>
                   <div className="mt-1 space-y-0.5">
                     <Link
                       href={dashboardHref}
                       onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
+                      className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
                     >
                       <LayoutDashboard className="h-4 w-4 text-[var(--color-pine)]" />
                       {roleBadgeLabel(user.role)} Dashboard
@@ -183,15 +179,15 @@ export function Navbar() {
                     <Link
                       href={scheduleHref}
                       onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
+                      className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
                     >
-                      <CalendarClock className="h-4 w-4 text-[var(--color-copper)]" />
+                      <CalendarClock className="h-4 w-4 text-[#ff705d]" />
                       {user.role === 'operator' ? 'Schedule Queue' : 'My Appointments'}
                     </Link>
                     <Link
                       href="/profile"
                       onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
+                      className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
                     >
                       <UserCog className="h-4 w-4 text-[var(--color-muted)]" />
                       Profile Settings
@@ -199,7 +195,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium text-[var(--color-danger)] hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                      className="flex w-full items-center gap-2.5 rounded-2xl px-3.5 py-2 text-left text-sm font-medium text-[var(--color-danger)] hover:bg-rose-50 dark:hover:bg-rose-950/30"
                     >
                       <LogOut className="h-4 w-4" />
                       Logout
@@ -213,7 +209,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)] text-[var(--color-ink)] lg:hidden"
             aria-label="Toggle mobile menu"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -231,13 +227,12 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                  className={`block rounded-2xl px-4 py-2.5 text-sm font-medium ${
                     active
-                      ? 'bg-[var(--color-pine-soft)] text-[var(--color-pine)] font-semibold'
+                      ? 'bg-[var(--color-pine-soft)] font-semibold text-[var(--color-pine)]'
                       : 'text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]'
                   }`}
                 >
-                  {link.highlight && <Sparkles className="h-4 w-4 text-[var(--color-copper)]" />}
                   {link.label}
                 </Link>
               );
@@ -248,14 +243,14 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl border border-[var(--color-border)] py-2.5 text-center text-sm font-semibold text-[var(--color-ink)]"
+                className="rounded-full border border-[var(--color-ink)] py-2.5 text-center text-sm font-semibold text-[var(--color-ink)]"
               >
                 Login
               </Link>
               <Link
                 href="/register"
                 onClick={() => setMenuOpen(false)}
-                className="cs-btn-primary rounded-xl py-2.5 text-center text-sm font-semibold"
+                className="cs-btn-primary py-2.5 text-center text-sm font-semibold"
               >
                 Register
               </Link>

@@ -24,17 +24,16 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'CareSync — Next-Gen Telehealth & Specialist Care Booking',
+  title: 'MeridianMD — Specialist Care That Feels Human',
   description:
-    'Connect with verified medical specialists, consult the AI Health Assistant for preliminary triage, and book guaranteed in-person or online consultations.',
+    'Same-day Video or Clinic slots with verified medical specialists, AI-guided symptom triage, guaranteed slot locks, and digital prescriptions.',
 };
 
 const themeInitScript = `
 (function(){
   try {
     var stored = localStorage.getItem('caresync-theme');
-    var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (dark) document.documentElement.classList.add('dark');
+    if (stored === 'dark') document.documentElement.classList.add('dark');
   } catch (e) {}
 })();
 `;

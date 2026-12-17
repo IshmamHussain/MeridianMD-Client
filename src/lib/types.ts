@@ -182,7 +182,7 @@ export interface ReviewItem {
 
 export interface TriageResponse {
   reply: string;
-  urgency: 'Routine' | 'Prompt' | 'Emergency';
+  urgency: 'Routine' | 'Prompt' | 'Emergency' | null;
   recommendedDepartments: string[];
   careTips: string[];
   followUpQuestions: string[];

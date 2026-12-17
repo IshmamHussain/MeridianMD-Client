@@ -108,7 +108,8 @@ function AiAssistantInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialQuery]);
 
-  const latestTriage = [...messages].reverse().find((m) => m.triage)?.triage || null;
+  const latestTriage =
+    [...messages].reverse().find((m) => m.triage && m.triage.recommendedSpecialists.length > 0)?.triage || null;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -165,16 +166,18 @@ function AiAssistantInner() {
                       : 'border border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-ink)]'
                   }`}
                 >
-                  {msg.triage && (
+                  {msg.triage && (msg.triage.urgency || msg.triage.recommendedDepartments.length > 0) && (
                     <div className="mb-2.5 flex flex-wrap items-center gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${urgencyBadge(
-                          msg.triage.urgency
-                        )}`}
-                      >
-                        {msg.triage.urgency === 'Emergency' && <AlertTriangle className="h-3 w-3" />}
-                        Triage Level: {msg.triage.urgency}
-                      </span>
+                      {msg.triage.urgency && (
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${urgencyBadge(
+                            msg.triage.urgency
+                          )}`}
+                        >
+                          {msg.triage.urgency === 'Emergency' && <AlertTriangle className="h-3 w-3" />}
+                          Triage Level: {msg.triage.urgency}
+                        </span>
+                      )}
                       {msg.triage.recommendedDepartments.map((dept) => (
                         <span
                           key={dept}
@@ -190,7 +193,7 @@ function AiAssistantInner() {
 
                   {msg.triage && msg.triage.careTips.length > 0 && (
                     <div className="mt-3 border-t border-[var(--color-border)] pt-2.5">
-                      <p className="text-xs font-bold text-[var(--color-ink)]">Preparation &amp; Care Steps:</p>
+                      <p className="text-xs font-bold text-[var(--color-ink)]">Helpful Next Steps:</p>
                       <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[var(--color-muted)]">
                         {msg.triage.careTips.map((tip, i) => (
                           <li key={i}>{tip}</li>
@@ -201,12 +204,20 @@ function AiAssistantInner() {
 
                   {msg.triage && msg.triage.followUpQuestions.length > 0 && (
                     <div className="mt-3 border-t border-[var(--color-border)] pt-2.5">
-                      <p className="text-xs font-bold text-[var(--color-ink)]">Helpful details to share with your doctor:</p>
-                      <ul className="mt-1 space-y-1 text-xs text-[var(--color-muted)]">
+                      <p className="text-xs font-bold text-[var(--color-ink)]">Continue the conversation:</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
                         {msg.triage.followUpQuestions.map((q, i) => (
-                          <li key={i}>• {q}</li>
+                          <button
+                            key={i}
+                            type="button"
+                            disabled={sending}
+                            onClick={() => sendMessage(q)}
+                            className="rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1 text-left text-[11px] font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-land)] hover:bg-[var(--color-pine-soft)] disabled:opacity-50"
+                          >
+                            {q}
+                          </button>
                         ))}
-                      </ul>
+                      </div>
                     </div>
                   )}
                 </div>

@@ -37,7 +37,7 @@ const PARTNER_CENTERS = [
 const CLINICAL_STANDARDS = [
   '100% BMDC medical license and qualification verification by MeridianMD Admin before listing activation.',
   'Atomic slot-locking architecture ensuring confirmed patient appointments are never double-booked.',
-  'Transparent upfront consultation fees in BDT with verifiable SSLCommerz receipts and PDF invoices.',
+  'Transparent upfront consultation fees in BDT with verifiable Stripe receipts and PDF invoices.',
   'Responsible AI triage guardrails that always surface emergency warnings and never replace a physician.',
 ];
 

@@ -53,7 +53,7 @@ export default function LoginPage() {
                 Sign in to MeridianMD
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#bdd6d1]">
-                Access your appointments, SSLCommerz receipts, digital prescriptions, specialist schedule slots, or platform analytics.
+                Access your appointments, Stripe receipts, digital prescriptions, specialist schedule slots, or platform analytics.
               </p>
             </div>
 

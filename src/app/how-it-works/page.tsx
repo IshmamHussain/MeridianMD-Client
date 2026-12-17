@@ -16,8 +16,8 @@ const STEPS = [
     icon: CalendarCheck,
   },
   {
-    title: 'Verify Payment via SSLCommerz',
-    body: 'Complete secure sandbox or live payment through SSLCommerz with instant booking confirmation, real-time status tracking, and a downloadable PDF consultation invoice.',
+    title: 'Verify Payment via Stripe',
+    body: 'Complete secure card checkout through Stripe with instant booking confirmation, real-time status tracking, and a downloadable PDF consultation invoice.',
     icon: CreditCard,
   },
   {

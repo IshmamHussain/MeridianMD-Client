@@ -47,7 +47,7 @@ export default function ContactPage() {
             Contact &amp; Patient Support
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)] sm:text-base">
-            Reach our clinical coordination desk for appointment help, SSLCommerz billing inquiries, or clinic onboarding.
+            Reach our clinical coordination desk for appointment help, Stripe billing inquiries, or clinic onboarding.
           </p>
         </div>
 

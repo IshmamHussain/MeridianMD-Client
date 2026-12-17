@@ -19,9 +19,9 @@
 - **Compound Search & Pagination (`/specialists`):** Multi-field filtering by keyword, department, city/location, min/max consultation fee, and consultation mode (`In-Person` / `Online`) with sorting and server-side pagination.
 - **CareSync AI Health Assistant (`/ai-assistant`):** Google Gemini-powered symptom triage with urgency indicators, clinical safety disclaimers, care preparation tips, and live clickable specialist recommendations fetched from MongoDB.
 - **BetterAuth + Google OAuth + Role-Based Portals:**
-  - **Patient Portal (`/dashboard/patient`):** Appointment tracking (`Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`), real-time pending cancellation, SSLCommerz checkout, Payment History with PDF Invoices, Digital Prescription PDF downloads, Consultation Reviews, and Saved Specialists Wishlist.
+  - **Patient Portal (`/dashboard/patient`):** Appointment tracking (`Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`), real-time pending cancellation, Stripe checkout, Payment History with PDF Invoices, Digital Prescription PDF downloads, Consultation Reviews, and Saved Specialists Wishlist.
   - **Specialist / Operator Portal (`/dashboard/operator`):** Schedule & Slot manager (overlap-proof, session-injected metadata), Patient Queue with symptom logs, attendance, status progression, Digital Prescription builder, Clinical Profile + ImgBB license upload, and MongoDB Aggregation Analytics charts.
-  - **Admin Control Center (`/dashboard/admin`):** Doctor license document inspection, Approve/Reject & verification badge toggling, Suspend/Reactivate accounts, User Role & Department management, Global Revenue & Top Specialties charts, and SSLCommerz Transaction Audit.
+  - **Admin Control Center (`/dashboard/admin`):** Doctor license document inspection, Approve/Reject & verification badge toggling, Suspend/Reactivate accounts, User Role & Department management, Global Revenue & Top Specialties charts, and Stripe Transaction Audit.
 - **Distinction Extras:** Persistent Light & Dark mode theme toggle, downloadable PDF Consultation Invoices & Digital Prescriptions (`jsPDF`), and optimistic Saved Specialists wishlist.
 
 ## Local Setup

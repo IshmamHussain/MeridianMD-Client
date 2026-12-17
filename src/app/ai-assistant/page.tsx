@@ -204,7 +204,7 @@ function AiAssistantInner() {
 
                   {msg.triage && msg.triage.followUpQuestions.length > 0 && (
                     <div className="mt-3 border-t border-[var(--color-border)] pt-2.5">
-                      <p className="text-xs font-bold text-[var(--color-ink)]">Continue the conversation:</p>
+                      <p className="text-xs font-bold text-[var(--color-ink)]">Suggested replies:</p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {msg.triage.followUpQuestions.map((q, i) => (
                           <button
@@ -226,8 +226,16 @@ function AiAssistantInner() {
 
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-3 text-xs font-medium text-[var(--color-muted)]">
-                  Analyzing symptoms and checking verified MeridianMD Specialists...
+                <div
+                  className="inline-flex items-center gap-2.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-3 text-xs font-medium text-[var(--color-muted)]"
+                  aria-live="polite"
+                >
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#68b96a] [animation-delay:-0.25s]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#f5e211] [animation-delay:-0.12s]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#ff705d]" />
+                  </span>
+                  <span>MeridianMD AI is thinking</span>
                 </div>
               </div>
             )}

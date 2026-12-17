@@ -4,8 +4,8 @@
 
 ## Links
 - **Live Site:** https://caresync-health.vercel.app
-- **Client Repository:** https://github.com/IshmamHussain/CareSync-Client
-- **Server Repository:** https://github.com/IshmamHussain/CareSync-Server
+- **Client Repository:** https://github.com/IshmamHussain/MeridianMD-Client
+- **Server Repository:** https://github.com/IshmamHussain/MeridianMD-Server
 
 ## Demo Credentials
 | Role | Email | Password |

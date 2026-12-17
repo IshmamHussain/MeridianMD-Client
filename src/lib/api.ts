@@ -91,7 +91,7 @@ export async function apiFetch<T = unknown>(path: string, options: FetchOptions 
       method,
       headers,
       body,
-      credentials: auth ? 'include' : 'omit',
+      credentials: rest.credentials ?? (auth ? 'include' : 'omit'),
     });
 
     // Auto-refresh JWT from active BetterAuth cookie if token expired

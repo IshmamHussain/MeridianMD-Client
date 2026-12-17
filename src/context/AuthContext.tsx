@@ -37,11 +37,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const exchangeSession = useCallback(async (): Promise<AuthUser | null> => {
+  const exchangeSession = useCallback(async (sessionToken?: string): Promise<AuthUser | null> => {
     try {
       const data = await apiFetch<{ success: boolean; token: string; user: AuthUser }>(
         '/api/auth-token/exchange',
-        { method: 'POST', auth: false }
+        {
+          method: 'POST',
+          auth: false,
+          credentials: 'include',
+          ...(sessionToken ? { body: JSON.stringify({ sessionToken }) } : {}),
+        }
       );
       if (data?.token && data?.user) {
         setStoredToken(data.token);
@@ -103,7 +108,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(result.error.message || 'Invalid email or password.');
     }
 
-    const hydrated = await exchangeSession();
+    const sessionToken =
+      (result.data as { token?: string } | null | undefined)?.token || undefined;
+    const hydrated = await exchangeSession(sessionToken);
     if (!hydrated) {
       throw new Error('Signed in, but session token could not be issued. Please try again.');
     }
@@ -132,7 +139,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(result.error.message || 'Registration failed. Please verify your details.');
     }
 
-    const hydrated = await exchangeSession();
+    const sessionToken =
+      (result.data as { token?: string } | null | undefined)?.token || undefined;
+    const hydrated = await exchangeSession(sessionToken);
     if (!hydrated) {
       throw new Error('Account created! Please sign in to continue.');
     }

@@ -97,7 +97,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-6 text-xs text-[#9ca599] sm:flex-row">
           <p>&copy; {new Date().getFullYear()} MeridianMD Health. All rights reserved.</p>
-          <p>BMDC-Verified Specialists • Encrypted Telehealth • SSLCommerz Secured</p>
+          <p>BMDC-Verified Specialists • Encrypted Telehealth • Stripe Secured</p>
         </div>
       </div>
     </footer>

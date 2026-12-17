@@ -17,7 +17,7 @@ export default function PaymentCancelPage() {
             Payment Cancelled
           </h1>
           <p className="mt-2 text-sm text-[var(--color-muted)]">
-            You cancelled the SSLCommerz checkout session. Your appointment remains Pending until paid or cancelled.
+            You cancelled the Stripe checkout session. Your appointment remains Pending until paid or cancelled.
           </p>
           <div className="mt-7 flex justify-center gap-3">
             <Link

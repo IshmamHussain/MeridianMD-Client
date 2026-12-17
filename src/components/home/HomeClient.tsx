@@ -104,7 +104,7 @@ const WORKFLOW_STEPS = [
   {
     title: 'Instant Payment Verification',
     description:
-      'Complete checkout through SSLCommerz Sandbox with immediate booking confirmation and a downloadable PDF invoice.',
+      'Complete checkout through Stripe Checkout with immediate booking confirmation and a downloadable PDF invoice.',
     icon: CreditCard,
     bg: 'bg-[#fde5df] dark:bg-[#331e1a]',
     chip: 'bg-[#ff705d] text-white',

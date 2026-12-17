@@ -67,15 +67,18 @@ function PatientDashboardInner() {
   const handlePayNow = async (appt: Appointment) => {
     setPayingId(appt.id);
     try {
-      const res = await apiFetch<{ gatewayUrl: string }>('/api/payments/sslcommerz/init', {
-        method: 'POST',
-        body: JSON.stringify({ appointmentId: appt.id }),
-      });
-      if (res.gatewayUrl) {
-        window.location.href = res.gatewayUrl;
+      const res = await apiFetch<{ url?: string; gatewayUrl?: string }>(
+        '/api/payments/stripe/create-checkout-session',
+        {
+          method: 'POST',
+          body: JSON.stringify({ appointmentId: appt.id }),
+        }
+      );
+      if (res.url || res.gatewayUrl) {
+        window.location.href = (res.url || res.gatewayUrl)!;
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Unable to initialize SSLCommerz checkout.');
+      toast.error(err instanceof Error ? err.message : 'Unable to initialize Stripe checkout.');
       setPayingId(null);
     }
   };
@@ -259,7 +262,7 @@ function PatientDashboardInner() {
                           className="cs-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-50"
                         >
                           <CreditCard className="h-3.5 w-3.5" />
-                          {payingId === appt.id ? 'Opening...' : 'Pay via SSLCommerz'}
+                          {payingId === appt.id ? 'Opening...' : 'Pay via Stripe'}
                         </button>
                       )}
 
@@ -333,7 +336,7 @@ function PatientDashboardInner() {
       {activeTab === 'payments' && (
         <section className="cs-surface mt-8 overflow-hidden rounded-2xl">
           <div className="border-b border-[var(--color-border)] px-6 py-4">
-            <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">SSLCommerz Payment History</h2>
+            <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">Payment History</h2>
             <p className="text-xs text-[var(--color-muted)]">Download verified PDF consultation receipts at any time.</p>
           </div>
           <div className="overflow-x-auto">

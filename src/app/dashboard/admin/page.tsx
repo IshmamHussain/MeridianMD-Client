@@ -463,7 +463,7 @@ function AdminDashboardInner() {
         <section className="cs-surface overflow-hidden rounded-3xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-6 py-4">
             <div>
-              <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">SSLCommerz Transaction Audit</h2>
+              <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">Payment Transaction Audit</h2>
               <p className="text-xs text-[var(--color-muted)]">Real-time ledger of all platform consultation payments.</p>
             </div>
             <div className="flex gap-1.5">

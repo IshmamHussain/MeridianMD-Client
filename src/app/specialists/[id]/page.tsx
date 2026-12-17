@@ -109,18 +109,18 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
         }),
       });
 
-      toast.success('Slot reserved! Redirecting to SSLCommerz Sandbox checkout...');
+      toast.success('Slot reserved! Redirecting to Stripe Checkout...');
 
-      const payRes = await apiFetch<{ gatewayUrl: string; transactionId: string }>(
-        '/api/payments/sslcommerz/init',
+      const payRes = await apiFetch<{ gatewayUrl: string; url: string; transactionId: string }>(
+        '/api/payments/stripe/create-checkout-session',
         {
           method: 'POST',
           body: JSON.stringify({ appointmentId: bookingRes.appointment.id }),
         }
       );
 
-      if (payRes.gatewayUrl) {
-        window.location.href = payRes.gatewayUrl;
+      if (payRes.url || payRes.gatewayUrl) {
+        window.location.href = payRes.url || payRes.gatewayUrl;
       } else {
         router.push('/dashboard/patient');
       }
@@ -417,9 +417,9 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
                   >
                     <CreditCard className="h-4 w-4" />
                     {bookingBusy
-                      ? 'Reserving & Preparing SSLCommerz...'
+                      ? 'Reserving & Opening Stripe Checkout...'
                       : selectedSlot
-                        ? `Confirm & Pay ৳${selectedSlot.fee.toLocaleString()} via SSLCommerz`
+                        ? `Confirm & Pay ৳${selectedSlot.fee.toLocaleString()} via Stripe`
                         : 'Select a Time Slot to Continue'}
                   </button>
 

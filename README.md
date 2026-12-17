@@ -1,6 +1,6 @@
 # MeridianMD Client — Specialist Care That Feels Human
 
-**MeridianMD** (built for Assignment-10_CAT_0001) connects patients with BMDC-verified medical specialists, private clinics, and diagnostic centers—featuring real-time non-colliding appointment slots, Google Gemini AI symptom triage matched to live specialists, SSLCommerz Sandbox payments, downloadable PDF invoices & digital prescriptions, and three role-based dashboards.
+**MeridianMD** (built for Assignment-10_CAT_0001) connects patients with BMDC-verified medical specialists, private clinics, and diagnostic centers—featuring real-time non-colliding appointment slots, Google Gemini AI symptom triage matched to live specialists, Stripe Checkout payments, downloadable PDF invoices & digital prescriptions, and three role-based dashboards.
 
 ## Links
 - **Live Site:** https://caresync-health.vercel.app

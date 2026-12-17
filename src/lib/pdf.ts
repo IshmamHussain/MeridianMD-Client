@@ -49,7 +49,7 @@ export function downloadConsultationInvoicePdf(
   const leftRows = [
     `Booking Ref: ${appointment.bookingRef || payment?.bookingRef || 'N/A'}`,
     `Transaction ID: ${payment?.transactionId || appointment.transactionId || 'Pending'}`,
-    `Gateway: ${payment?.gateway || 'SSLCommerz'} (${payment?.cardType || 'Sandbox'})`,
+    `Gateway: ${payment?.gateway || 'Stripe'} (${payment?.cardType || 'Card Checkout'})`,
     `Issued On: ${new Date(payment?.paidAt || payment?.createdAt || Date.now()).toLocaleDateString('en-GB', {
       day: '2-digit',
       month: 'short',

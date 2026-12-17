@@ -43,10 +43,11 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (overlay) return;
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [overlay]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -73,15 +74,21 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         ? '/dashboard/admin?tab=doctors'
         : '/dashboard/patient?tab=appointments';
 
-  const isTransparent = overlay && !scrolled && !menuOpen;
-
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-200 ${
-        isTransparent
-          ? 'border-b border-transparent bg-transparent'
-          : 'border-b border-[var(--color-border)] bg-[var(--color-canvas)]/94 backdrop-blur-md'
-      }`}
+      className={
+        overlay
+          ? `relative z-40 border-b transition-colors duration-200 ${
+              menuOpen
+                ? 'border-[var(--color-border)] bg-[var(--color-canvas)]'
+                : 'border-transparent bg-transparent'
+            }`
+          : `sticky top-0 z-40 border-b transition-all duration-200 ${
+              scrolled
+                ? 'border-[var(--color-border)] bg-[var(--color-canvas)]/94 backdrop-blur-md'
+                : 'border-[var(--color-border)]/70 bg-[var(--color-canvas)]/90 backdrop-blur-xs'
+            }`
+      }
     >
       <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0 focus-visible:rounded-full">

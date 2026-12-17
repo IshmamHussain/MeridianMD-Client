@@ -76,7 +76,7 @@ export default function ProfilePage() {
         body: JSON.stringify({ name, phone, bio, image }),
       });
       await refreshSession();
-      toast.success('Your CareSync profile has been updated.');
+      toast.success('Your MeridianMD profile has been updated.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Unable to save profile.');
     } finally {
@@ -89,7 +89,7 @@ export default function ProfilePage() {
       <div className="min-h-screen bg-[var(--color-canvas)]">
         <Navbar />
         <div className="mx-auto max-w-4xl px-4 py-20 text-center text-sm text-[var(--color-muted)]">
-          Restoring your CareSync session...
+          Restoring your MeridianMD session...
         </div>
       </div>
     );

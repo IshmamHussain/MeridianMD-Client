@@ -55,10 +55,10 @@ function SandboxGatewayInner() {
   return (
     <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
       <div className="cs-surface overflow-hidden rounded-3xl">
-        <div className="bg-[#0e3f3b] p-6 text-white dark:bg-[#0c1e1c]">
+        <div className="bg-[#232822] p-6 text-white dark:bg-[#171d18]">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 font-display text-lg font-bold">
-              <ShieldCheck className="h-5 w-5 text-[#2dd4bf]" />
+              <ShieldCheck className="h-5 w-5 text-[#8ed462]" />
               SSLCommerz Sandbox Gateway
             </span>
             <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">TEST MODE</span>
@@ -73,7 +73,7 @@ function SandboxGatewayInner() {
             <div className="flex items-center justify-between text-sm">
               <span className="text-[var(--color-muted)]">Specialist</span>
               <span className="font-semibold text-[var(--color-ink)]">
-                {appointment?.doctorName || payment?.doctorName || 'CareSync Consultation'}
+                {appointment?.doctorName || payment?.doctorName || 'MeridianMD Consultation'}
               </span>
             </div>
             <div className="mt-2 flex items-center justify-between text-sm">
@@ -152,7 +152,7 @@ function SandboxGatewayInner() {
 
           <p className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-[var(--color-muted)]">
             <Lock className="h-3 w-3" />
-            Protected by CareSync SSLCommerz Callback Verification
+            Protected by MeridianMD SSLCommerz Callback Verification
           </p>
         </div>
       </div>

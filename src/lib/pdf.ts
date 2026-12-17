@@ -11,13 +11,13 @@ export function downloadConsultationInvoicePdf(
   const pageWidth = doc.internal.pageSize.getWidth();
 
   // Header architectural pine band
-  doc.setFillColor(14, 63, 59);
+  doc.setFillColor(44, 46, 42);
   doc.rect(0, 0, pageWidth, 108, 'F');
 
-  doc.setTextColor(252, 251, 248);
+  doc.setTextColor(250, 247, 238);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
-  doc.text('CareSync Health', 44, 48);
+  doc.text('MeridianMD Health', 44, 48);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
@@ -107,7 +107,7 @@ export function downloadConsultationInvoicePdf(
   doc.text(`BDT ${fee.toLocaleString()}`, pageWidth - 56, y, { align: 'right' });
 
   y += 24;
-  doc.text('CareSync Digital Platform & Verification Fee', 56, y);
+  doc.text('MeridianMD Digital Platform & Verification Fee', 56, y);
   doc.text('Included', 330, y);
   doc.text('BDT 0', pageWidth - 56, y, { align: 'right' });
 
@@ -130,14 +130,14 @@ export function downloadConsultationInvoicePdf(
   doc.setFontSize(8.5);
   doc.setTextColor(110, 125, 121);
   doc.text(
-    'This is an electronically verified CareSync Health consultation receipt. For clinical support contact care@caresync.health.',
+    'This is an electronically verified MeridianMD Health consultation receipt. For clinical support contact care@meridianmd.health.',
     44,
     footerY
   );
-  doc.text('CareSync Telehealth Ecosystem • Gulshan-2, Dhaka, Bangladesh', 44, footerY + 14);
+  doc.text('MeridianMD Telehealth Ecosystem • Gulshan-2, Dhaka, Bangladesh', 44, footerY + 14);
 
   const fileRef = appointment.bookingRef || payment?.transactionId || 'invoice';
-  doc.save(`CareSync-Invoice-${fileRef}.pdf`);
+  doc.save(`MeridianMD-Invoice-${fileRef}.pdf`);
 }
 
 export function downloadPrescriptionPdf(appointment: Appointment) {
@@ -146,7 +146,7 @@ export function downloadPrescriptionPdf(appointment: Appointment) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 
-  doc.setFillColor(14, 63, 59);
+  doc.setFillColor(44, 46, 42);
   doc.rect(0, 0, pageWidth, 106, 'F');
   doc.setTextColor(252, 251, 248);
   doc.setFont('helvetica', 'bold');
@@ -239,9 +239,9 @@ export function downloadPrescriptionPdf(appointment: Appointment) {
   doc.setFontSize(8.5);
   doc.setTextColor(110, 125, 121);
   doc.text(
-    `Digitally signed by ${rx.issuedBy} (${rx.licenseNumber || 'Verified Specialist'}) via CareSync Telehealth.`,
+    `Digitally signed by ${rx.issuedBy} (${rx.licenseNumber || 'Verified Specialist'}) via MeridianMD Telehealth.`,
     44,
     footerY
   );
-  doc.save(`CareSync-Prescription-${rx.rxId}.pdf`);
+  doc.save(`MeridianMD-Prescription-${rx.rxId}.pdf`);
 }

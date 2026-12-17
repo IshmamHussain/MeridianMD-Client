@@ -244,7 +244,7 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
                 </h2>
                 {reviews.length === 0 ? (
                   <p className="mt-3 text-sm text-[var(--color-muted)]">
-                    No written reviews yet. Completed CareSync patients can submit verified feedback from their dashboard.
+                    No written reviews yet. Completed MeridianMD patients can submit verified feedback from their dashboard.
                   </p>
                 ) : (
                   <div className="mt-5 space-y-4">
@@ -312,7 +312,7 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
                             }}
                             className={`shrink-0 rounded-xl border px-3.5 py-2 text-center transition-colors ${
                               active
-                                ? 'border-[var(--color-pine)] bg-[var(--color-pine)] text-white dark:bg-[#2dd4bf] dark:text-[#071917]'
+                                ? 'border-[var(--color-pine)] bg-[var(--color-pine)] text-white dark:bg-[#8ed462] dark:text-[#071917]'
                                 : 'border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] hover:border-[var(--color-pine)]'
                             }`}
                           >

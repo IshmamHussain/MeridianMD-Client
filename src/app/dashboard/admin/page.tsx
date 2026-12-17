@@ -175,7 +175,7 @@ function AdminDashboardInner() {
   return (
     <DashboardShell
       allowedRoles={['admin']}
-      title="CareSync Admin Control Center"
+      title="MeridianMD Admin Control Center"
       subtitle="Verify specialist medical licenses, manage departments & user roles, and audit platform revenue."
       activeTab={activeTab}
       onTabChange={setActiveTab}
@@ -235,7 +235,7 @@ function AdminDashboardInner() {
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
                     <Tooltip />
-                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#0e3f3b" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#232822" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -250,7 +250,7 @@ function AdminDashboardInner() {
                     <XAxis dataKey="department" fontSize={11} />
                     <YAxis fontSize={12} />
                     <Tooltip />
-                    <Bar dataKey="bookings" name="Bookings" fill="#b86b35" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="bookings" name="Bookings" fill="#ff705d" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -474,7 +474,7 @@ function AdminDashboardInner() {
                   onClick={() => setTxFilter(s)}
                   className={`rounded-lg px-3 py-1 text-xs font-semibold ${
                     txFilter === s
-                      ? 'bg-[var(--color-pine)] text-white dark:bg-[#2dd4bf] dark:text-[#071917]'
+                      ? 'bg-[var(--color-pine)] text-white dark:bg-[#8ed462] dark:text-[#071917]'
                       : 'border border-[var(--color-border)] text-[var(--color-muted)]'
                   }`}
                 >

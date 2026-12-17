@@ -42,7 +42,7 @@ export default function ClinicsPage() {
             Clinics &amp; Medical Departments
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)] sm:text-base">
-            Explore accredited specialty departments and partner medical centers integrated with CareSync scheduling.
+            Explore accredited specialty departments and partner medical centers integrated with MeridianMD scheduling.
           </p>
         </div>
 

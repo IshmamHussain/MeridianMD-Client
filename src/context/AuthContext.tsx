@@ -158,7 +158,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     setStoredToken(null);
     setUser(null);
-    toast.success('Signed out of CareSync safely.');
+    toast.success('Signed out of MeridianMD safely.');
   };
 
   // Optimistic UI toggle for Saved Specialists wishlist with automatic error rollback

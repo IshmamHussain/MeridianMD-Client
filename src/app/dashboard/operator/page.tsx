@@ -280,7 +280,7 @@ function OperatorDashboardInner() {
     >
       {!loading && !doctorProfile && (
         <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-          Your specialist profile is not configured yet. Complete the <strong>Clinical Profile &amp; License</strong> tab so CareSync Admin can verify your account and unlock slot publishing.
+          Your specialist profile is not configured yet. Complete the <strong>Clinical Profile &amp; License</strong> tab so MeridianMD Admin can verify your account and unlock slot publishing.
         </div>
       )}
 
@@ -329,8 +329,8 @@ function OperatorDashboardInner() {
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
                     <Tooltip />
-                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#0e3f3b" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="appointments" name="Appointments" fill="#b86b35" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#232822" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="appointments" name="Appointments" fill="#ff705d" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -574,7 +574,7 @@ function OperatorDashboardInner() {
             <div>
               <h2 className="font-display text-xl font-bold text-[var(--color-ink)]">Specialist Credentials &amp; License</h2>
               <p className="text-xs text-[var(--color-muted)]">
-                Submitted details and medical license scans are reviewed by CareSync Administrators.
+                Submitted details and medical license scans are reviewed by MeridianMD Administrators.
               </p>
             </div>
             {doctorProfile && <StatusBadge status={doctorProfile.verificationStatus} />}

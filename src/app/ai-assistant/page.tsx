@@ -54,7 +54,7 @@ function AiAssistantInner() {
       id: 'welcome',
       role: 'assistant',
       content:
-        'Hello! I am the CareSync AI Health Assistant. Describe your symptoms, duration, or healthcare question—I will guide you toward the right medical department and match you with verified CareSync specialists.',
+        'Hello! I am the MeridianMD AI Health Assistant. Describe your symptoms, duration, or healthcare question—I will guide you toward the right medical department and match you with verified MeridianMD Specialists.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -115,10 +115,10 @@ function AiAssistantInner() {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border)] pb-6 md:flex-row md:items-end">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--color-ink)] sm:text-4xl">
-            CareSync AI Health Assistant
+            MeridianMD AI Health Assistant
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">
-            Describe your symptoms to receive preliminary triage guidance, recommended clinical departments, and live matched specialists on CareSync.
+            Describe your symptoms to receive preliminary triage guidance, recommended clinical departments, and live matched specialists on MeridianMD.
           </p>
         </div>
         <Link
@@ -133,7 +133,7 @@ function AiAssistantInner() {
       <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 text-xs leading-relaxed text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
         <p>
-          <strong>Clinical Safety Notice:</strong> CareSync AI Health Assistant offers preliminary informational triage and department guidance only. It does <strong>not</strong> replace a licensed physician’s diagnosis or emergency medical treatment. For severe chest pain, breathing distress, stroke signs, or urgent trauma, call 999 or go to the nearest emergency department immediately.
+          <strong>Clinical Safety Notice:</strong> MeridianMD AI Health Assistant offers preliminary informational triage and department guidance only. It does <strong>not</strong> replace a licensed physician’s diagnosis or emergency medical treatment. For severe chest pain, breathing distress, stroke signs, or urgent trauma, call 999 or go to the nearest emergency department immediately.
         </p>
       </div>
 
@@ -147,7 +147,7 @@ function AiAssistantInner() {
               </span>
               <div>
                 <h2 className="font-display text-sm font-bold text-[var(--color-ink)]">Symptom Triage Conversation</h2>
-                <p className="text-[11px] text-[var(--color-muted)]">Powered by Gemini AI + Live CareSync Specialist Catalog</p>
+                <p className="text-[11px] text-[var(--color-muted)]">Powered by Gemini AI + Live MeridianMD Specialist Catalog</p>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ function AiAssistantInner() {
                 <div
                   className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-[var(--color-pine)] text-[#fcfbf8] dark:bg-[#2dd4bf] dark:text-[#071917]'
+                      ? 'bg-[var(--color-pine)] text-[#fcfbf8] dark:bg-[#8ed462] dark:text-[#071917]'
                       : 'border border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-ink)]'
                   }`}
                 >
@@ -216,7 +216,7 @@ function AiAssistantInner() {
             {sending && (
               <div className="flex justify-start">
                 <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-3 text-xs font-medium text-[var(--color-muted)]">
-                  Analyzing symptoms and checking verified CareSync specialists...
+                  Analyzing symptoms and checking verified MeridianMD Specialists...
                 </div>
               </div>
             )}
@@ -255,7 +255,7 @@ function AiAssistantInner() {
         <aside className="space-y-5 lg:col-span-5">
           <div className="cs-surface rounded-3xl p-6">
             <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">
-              {latestTriage ? 'Matched CareSync Specialists' : 'Common Symptom Starters'}
+              {latestTriage ? 'Matched MeridianMD Specialists' : 'Common Symptom Starters'}
             </h2>
             {!latestTriage ? (
               <div className="mt-4 space-y-2.5">

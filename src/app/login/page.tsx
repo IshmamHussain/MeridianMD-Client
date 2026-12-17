@@ -47,10 +47,10 @@ export default function LoginPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="cs-surface grid overflow-hidden rounded-3xl lg:grid-cols-12">
-          <div className="flex flex-col justify-between bg-[#0e3f3b] p-8 text-white dark:bg-[#0c1d1b] lg:col-span-5 lg:p-10">
+          <div className="flex flex-col justify-between bg-[#232822] p-8 text-white dark:bg-[#171d18] lg:col-span-5 lg:p-10">
             <div>
               <h1 className="font-display text-3xl font-bold leading-tight">
-                Sign in to CareSync
+                Sign in to MeridianMD
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#bdd6d1]">
                 Access your appointments, SSLCommerz receipts, digital prescriptions, specialist schedule slots, or platform analytics.
@@ -58,7 +58,7 @@ export default function LoginPage() {
             </div>
 
             <div className="mt-8 space-y-3 rounded-2xl border border-white/15 bg-white/6 p-4">
-              <p className="text-xs font-semibold text-[#eda060]">Quick Demo Accounts</p>
+              <p className="text-xs font-semibold text-[#f5e211]">Quick Demo Accounts</p>
               <div className="grid gap-2">
                 <button
                   type="button"
@@ -66,7 +66,7 @@ export default function LoginPage() {
                   className="flex items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 py-2 text-left text-xs hover:bg-white/12"
                 >
                   <span className="inline-flex items-center gap-2 font-semibold">
-                    <User className="h-3.5 w-3.5 text-[#2dd4bf]" /> Patient Demo
+                    <User className="h-3.5 w-3.5 text-[#8ed462]" /> Patient Demo
                   </span>
                   <span className="tabular-mono text-[#bdd6d1]">patient@caresync.com</span>
                 </button>
@@ -76,7 +76,7 @@ export default function LoginPage() {
                   className="flex items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 py-2 text-left text-xs hover:bg-white/12"
                 >
                   <span className="inline-flex items-center gap-2 font-semibold">
-                    <Stethoscope className="h-3.5 w-3.5 text-[#eda060]" /> Doctor Demo
+                    <Stethoscope className="h-3.5 w-3.5 text-[#f5e211]" /> Doctor Demo
                   </span>
                   <span className="tabular-mono text-[#bdd6d1]">doctor@caresync.com</span>
                 </button>
@@ -175,7 +175,7 @@ export default function LoginPage() {
             </form>
 
             <p className="mt-6 text-center text-sm text-[var(--color-muted)]">
-              New to CareSync?{' '}
+              New to MeridianMD?{' '}
               <Link href="/register" className="font-semibold text-[var(--color-pine)] hover:underline">
                 Create an account
               </Link>

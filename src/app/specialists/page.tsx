@@ -216,7 +216,7 @@ function SpecialistsCatalogInner() {
                 }}
                 className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                   mode === m
-                    ? 'bg-[var(--color-pine)] text-white dark:bg-[#2dd4bf] dark:text-[#071917]'
+                    ? 'bg-[var(--color-pine)] text-white dark:bg-[#8ed462] dark:text-[#071917]'
                     : 'border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                 }`}
               >

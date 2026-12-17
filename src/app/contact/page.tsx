@@ -78,7 +78,7 @@ export default function ContactPage() {
               <Mail className="h-4 w-4 text-[var(--color-copper)]" />
               Clinical Operations Desk
             </div>
-            <p className="mt-2 text-base font-bold text-[var(--color-ink)]">care@caresync.health</p>
+            <p className="mt-2 text-base font-bold text-[var(--color-ink)]">care@meridianmd.health</p>
             <p className="mt-1 text-xs text-[var(--color-muted)]">Doctor verification, receipts &amp; partner clinics</p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function ContactPage() {
               <div className="flex items-center gap-2 text-[var(--color-pine)]">
                 <MapPin className="h-5 w-5" />
                 <h2 className="font-display text-xl font-bold text-[var(--color-ink)]">
-                  CareSync Flagship Hub — Gulshan-2, Dhaka
+                  MeridianMD Flagship Hub — Gulshan-2, Dhaka
                 </h2>
               </div>
               <p className="mt-1 text-xs text-[var(--color-muted)]">
@@ -205,7 +205,7 @@ export default function ContactPage() {
             </div>
             <div className="relative min-h-[380px] flex-1 bg-[var(--color-canvas-deep)]">
               <iframe
-                title="CareSync Dhaka Clinic Location Map"
+                title="MeridianMD Dhaka Clinic Location Map"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=90.4025%2C23.7845%2C90.4285%2C23.8025&layer=mapnik&marker=23.7937%2C90.4152"
                 className="h-full min-h-[380px] w-full border-0"
                 loading="lazy"

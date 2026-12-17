@@ -35,7 +35,7 @@ const PARTNER_CENTERS = [
 ];
 
 const CLINICAL_STANDARDS = [
-  '100% BMDC medical license and qualification verification by CareSync Admin before listing activation.',
+  '100% BMDC medical license and qualification verification by MeridianMD Admin before listing activation.',
   'Atomic slot-locking architecture ensuring confirmed patient appointments are never double-booked.',
   'Transparent upfront consultation fees in BDT with verifiable SSLCommerz receipts and PDF invoices.',
   'Responsible AI triage guardrails that always surface emergency warnings and never replace a physician.',
@@ -52,7 +52,7 @@ export default function AboutPage() {
               Bringing clinical clarity and human calm to digital healthcare.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-muted)]">
-              CareSync was founded to remove the friction, uncertainty, and overcrowded waiting rooms between patients and specialized medical care. By uniting verified clinicians, transparent schedules, secure payments, and responsible AI triage, we make specialist medicine predictable and accessible.
+              MeridianMD was founded to remove the friction, uncertainty, and overcrowded waiting rooms between patients and specialized medical care. By uniting verified clinicians, transparent schedules, secure payments, and responsible AI triage, we make specialist medicine predictable and accessible.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
@@ -79,7 +79,7 @@ export default function AboutPage() {
             Healthcare Advisory Board
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">
-            Experienced physicians guiding CareSync’s credentialing, triage safety protocols, and prescription standards.
+            Experienced physicians guiding MeridianMD’s credentialing, triage safety protocols, and prescription standards.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {ADVISORY_TEAM.map((member) => (

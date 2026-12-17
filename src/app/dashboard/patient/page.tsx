@@ -181,7 +181,7 @@ function PatientDashboardInner() {
                   onClick={() => setStatusFilter(st)}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     statusFilter === st
-                      ? 'bg-[var(--color-pine)] text-white dark:bg-[#2dd4bf] dark:text-[#071917]'
+                      ? 'bg-[var(--color-pine)] text-white dark:bg-[#8ed462] dark:text-[#071917]'
                       : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                   }`}
                 >

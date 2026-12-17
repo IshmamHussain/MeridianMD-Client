@@ -44,7 +44,7 @@ export default function RegisterPage() {
       toast.success(
         role === 'operator'
           ? 'Specialist account created! Complete your clinical profile in the Operator Dashboard.'
-          : 'Welcome to CareSync! Your patient portal is ready.'
+          : 'Welcome to MeridianMD! Your patient portal is ready.'
       );
       router.push(getDashboardPath(createdUser.role));
     } catch (err) {
@@ -59,10 +59,10 @@ export default function RegisterPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="cs-surface grid overflow-hidden rounded-3xl lg:grid-cols-12">
-          <div className="flex flex-col justify-between bg-[#0e3f3b] p-8 text-white dark:bg-[#0c1d1b] lg:col-span-5 lg:p-10">
+          <div className="flex flex-col justify-between bg-[#232822] p-8 text-white dark:bg-[#171d18] lg:col-span-5 lg:p-10">
             <div>
               <h1 className="font-display text-3xl font-bold leading-tight">
-                Create your CareSync account
+                Create your MeridianMD account
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#bdd6d1]">
                 Register as a Patient to book verified specialists and access AI triage, or join as a Doctor/Clinic Operator to manage your schedule and digital prescriptions.
@@ -71,15 +71,15 @@ export default function RegisterPage() {
 
             <div className="mt-8 space-y-3 text-xs text-[#c7ddd9]">
               <div className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8ed462]" />
                 <span>Atomic slot collision prevention guarantees your consultation time</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8ed462]" />
                 <span>Downloadable PDF consultation invoices and signed digital prescriptions</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8ed462]" />
                 <span>Private routes persist authentication seamlessly across reloads</span>
               </div>
             </div>

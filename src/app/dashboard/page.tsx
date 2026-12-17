@@ -19,7 +19,7 @@ export default function DashboardRedirectPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--color-canvas)] text-sm text-[var(--color-muted)]">
-      Routing to your CareSync portal...
+      Routing to your MeridianMD portal...
     </div>
   );
 }

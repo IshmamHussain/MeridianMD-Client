@@ -17,10 +17,12 @@ import {
   CheckCircle2,
   ClipboardList,
   FileText,
+  Pencil,
   Plus,
   Stethoscope,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { DashboardShell } from '@/components/dashboard/DashboardShell';
@@ -64,6 +66,7 @@ function OperatorDashboardInner() {
   const [slotMode, setSlotMode] = useState<'In-Person' | 'Online'>('Online');
   const [slotNote, setSlotNote] = useState('');
   const [slotBusy, setSlotBusy] = useState(false);
+  const [editingSlotId, setEditingSlotId] = useState<string | null>(null);
   const [deleteSlotTarget, setDeleteSlotTarget] = useState<SlotItem | null>(null);
 
   // Prescription Modal state
@@ -134,26 +137,63 @@ function OperatorDashboardInner() {
     loadAll();
   }, [loadAll]);
 
+  const resetSlotForm = () => {
+    setEditingSlotId(null);
+    setSlotDate(tomorrow);
+    setStartTime('10:00');
+    setEndTime('10:30');
+    setSlotFee(String(doctorProfile?.consultationFee || 1500));
+    setSlotMode('Online');
+    setSlotNote('');
+  };
+
+  const handleStartEditSlot = (slot: SlotItem) => {
+    setEditingSlotId(slot.id);
+    setSlotDate(slot.date);
+    setStartTime(slot.startTime);
+    setEndTime(slot.endTime);
+    setSlotFee(String(slot.fee));
+    setSlotMode(slot.mode);
+    setSlotNote(slot.locationNote || '');
+  };
+
   const handleCreateSlot = async (e: React.FormEvent) => {
     e.preventDefault();
     setSlotBusy(true);
     try {
-      const res = await apiFetch<{ slot: SlotItem; message: string }>('/api/slots', {
-        method: 'POST',
-        body: JSON.stringify({
-          date: slotDate,
-          startTime,
-          endTime,
-          fee: Number(slotFee),
-          mode: slotMode,
-          locationNote: slotNote,
-        }),
-      });
-      setSlots((prev) => [...prev, res.slot].sort((a, b) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`)));
-      toast.success(res.message);
-      setSlotNote('');
+      const payload = {
+        date: slotDate,
+        startTime,
+        endTime,
+        fee: Number(slotFee),
+        mode: slotMode,
+        locationNote: slotNote,
+      };
+      if (editingSlotId) {
+        const res = await apiFetch<{ slot: SlotItem; message: string }>(`/api/slots/${editingSlotId}`, {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        });
+        setSlots((prev) =>
+          prev
+            .map((s) => (s.id === editingSlotId ? res.slot : s))
+            .sort((a, b) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`))
+        );
+        toast.success(res.message);
+        resetSlotForm();
+      } else {
+        const res = await apiFetch<{ slot: SlotItem; message: string }>('/api/slots', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        setSlots((prev) =>
+          [...prev, res.slot].sort((a, b) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`))
+        );
+        toast.success(res.message);
+        setSlotNote('');
+      }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Could not publish slot.');
+      toast.error(err instanceof Error ? err.message : editingSlotId ? 'Could not update slot.' : 'Could not publish slot.');
     } finally {
       setSlotBusy(false);
     }
@@ -392,7 +432,7 @@ function OperatorDashboardInner() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    {appt.status === 'Confirmed' && (
+                    {(appt.status === 'Pending' || appt.status === 'Confirmed') && (
                       <button
                         type="button"
                         onClick={() => handleUpdateStatus(appt.id, 'In-Progress', true)}
@@ -449,10 +489,26 @@ function OperatorDashboardInner() {
       {activeTab === 'slots' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <form onSubmit={handleCreateSlot} className="cs-surface h-fit rounded-3xl p-6 lg:col-span-5">
-            <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">Publish Consultation Slot</h2>
-            <p className="mt-1 text-xs text-[var(--color-muted)]">
-              Doctor ID, name, and clinic affiliation are automatically injected from your session token. Overlapping times are blocked.
-            </p>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">
+                  {editingSlotId ? 'Edit Consultation Slot' : 'Publish Consultation Slot'}
+                </h2>
+                <p className="mt-1 text-xs text-[var(--color-muted)]">
+                  Doctor ID, name, and clinic affiliation are automatically injected from your session token. Overlapping times are blocked.
+                </p>
+              </div>
+              {editingSlotId && (
+                <button
+                  type="button"
+                  onClick={resetSlotForm}
+                  className="rounded-lg p-1.5 text-[var(--color-muted)] hover:bg-[var(--color-canvas-deep)]"
+                  aria-label="Cancel slot edit"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
 
             <div className="mt-5 space-y-3.5">
               <div>
@@ -517,19 +573,36 @@ function OperatorDashboardInner() {
                   type="text"
                   value={slotNote}
                   onChange={(e) => setSlotNote(e.target.value)}
-                  placeholder="Room 402 or CareSync HD Video"
+                  placeholder="Room 402 or MeridianMD HD Video"
                   className="cs-input w-full rounded-xl px-3.5 py-2.5 text-sm"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={slotBusy || !doctorProfile}
-                className="cs-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold disabled:opacity-50"
-              >
-                <Plus className="h-4 w-4" />
-                {slotBusy ? 'Publishing...' : 'Add Availability Slot'}
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="submit"
+                  disabled={slotBusy || !doctorProfile}
+                  className="cs-btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold disabled:opacity-50"
+                >
+                  {editingSlotId ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                  {slotBusy
+                    ? editingSlotId
+                      ? 'Saving...'
+                      : 'Publishing...'
+                    : editingSlotId
+                      ? 'Save Slot Changes'
+                      : 'Add Availability Slot'}
+                </button>
+                {editingSlotId && (
+                  <button
+                    type="button"
+                    onClick={resetSlotForm}
+                    className="rounded-xl border border-[var(--color-border)] px-4 py-3 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </div>
           </form>
 
@@ -559,14 +632,30 @@ function OperatorDashboardInner() {
                       </div>
                     </div>
                     {!slot.isBooked && (
-                      <button
-                        type="button"
-                        onClick={() => setDeleteSlotTarget(slot)}
-                        className="rounded-lg p-2 text-[var(--color-danger)] hover:bg-rose-50 dark:hover:bg-rose-950/40"
-                        aria-label="Delete slot"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditSlot(slot)}
+                          className={`rounded-lg p-2 transition-colors ${
+                            editingSlotId === slot.id
+                              ? 'bg-[var(--color-pine-soft)] text-[var(--color-pine)]'
+                              : 'text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]'
+                          }`}
+                          aria-label="Edit slot"
+                          title="Edit slot"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteSlotTarget(slot)}
+                          className="rounded-lg p-2 text-[var(--color-danger)] hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                          aria-label="Delete slot"
+                          title="Delete slot"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     )}
                   </div>
                 ))

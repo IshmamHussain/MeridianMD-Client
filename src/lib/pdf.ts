@@ -61,7 +61,7 @@ export async function downloadConsultationInvoicePdf(
     `Specialist: ${appointment.doctorName || payment?.doctorName || 'N/A'}`,
     `Department: ${appointment.department || payment?.department || 'Specialist Care'}`,
     `Registration No.: ${appointment.doctorLicenseNumber || 'BMDC Verified'}`,
-    `Clinic: ${appointment.clinicName || 'CareSync Partner Clinic'}`,
+    `Clinic: ${appointment.clinicName || 'MeridianMD Partner Clinic'}`,
   ];
 
   leftRows.forEach((line, idx) => doc.text(line, 44, y + idx * 17));
@@ -82,7 +82,7 @@ export async function downloadConsultationInvoicePdf(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(75, 95, 91);
-  doc.text(`Patient: ${appointment.patientName || payment?.patientName || 'CareSync Patient'}`, 44, y);
+  doc.text(`Patient: ${appointment.patientName || payment?.patientName || 'MeridianMD Patient'}`, 44, y);
   doc.text(`Email: ${appointment.patientEmail || payment?.patientEmail || ''}`, 320, y);
   y += 18;
   doc.text(`Appointment Date: ${appointment.date || 'Scheduled'}`, 44, y);

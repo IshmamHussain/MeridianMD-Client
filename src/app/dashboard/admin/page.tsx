@@ -14,6 +14,7 @@ import {
 import {
   BadgeCheck,
   BarChart3,
+  CalendarCheck,
   CreditCard,
   Download,
   Eye,
@@ -24,13 +25,14 @@ import {
   Trash2,
   Users,
   X,
+  XCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { DashboardShell } from '@/components/dashboard/DashboardShell';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { apiFetch } from '@/lib/api';
 import { downloadConsultationInvoicePdf } from '@/lib/pdf';
-import type { Department, Doctor, PaymentRecord, UserRole } from '@/lib/types';
+import type { Appointment, Department, Doctor, PaymentRecord, UserRole } from '@/lib/types';
 
 interface AdminAnalytics {
   overview: {
@@ -67,26 +69,30 @@ function AdminDashboardInner() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [departments, setDepartments] = useState<Department[]>([]);
+  const [bookings, setBookings] = useState<Appointment[]>([]);
   const [transactions, setTransactions] = useState<PaymentRecord[]>([]);
   const [inspectDoctor, setInspectDoctor] = useState<Doctor | null>(null);
 
   const [newDeptName, setNewDeptName] = useState('');
   const [newDeptTagline, setNewDeptTagline] = useState('');
+  const [bookingFilter, setBookingFilter] = useState('all');
   const [txFilter, setTxFilter] = useState('all');
 
   const loadAll = useCallback(async () => {
     try {
-      const [anaRes, docRes, usrRes, depRes, txRes] = await Promise.all([
+      const [anaRes, docRes, usrRes, depRes, bookRes, txRes] = await Promise.all([
         apiFetch<AdminAnalytics & { success: boolean }>('/api/analytics/admin'),
         apiFetch<{ doctors: Doctor[] }>('/api/admin/doctors'),
         apiFetch<{ users: AdminUserRow[] }>('/api/admin/users'),
         apiFetch<{ departments: Department[] }>('/api/admin/departments'),
+        apiFetch<{ appointments: Appointment[] }>('/api/appointments'),
         apiFetch<{ transactions: PaymentRecord[] }>('/api/admin/transactions'),
       ]);
       setAnalytics(anaRes);
       setDoctors(docRes.doctors || []);
       setUsers(usrRes.users || []);
       setDepartments(depRes.departments || []);
+      setBookings(bookRes.appointments || []);
       setTransactions(txRes.transactions || []);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Unable to load admin control center.');
@@ -181,19 +187,37 @@ function AdminDashboardInner() {
     }
   };
 
+  const handleAdminCancelBooking = async (apptId: string) => {
+    const prevBookings = bookings;
+    setBookings((prev) => prev.map((b) => (b.id === apptId ? { ...b, status: 'Cancelled' } : b)));
+    try {
+      const res = await apiFetch<{ appointment: Appointment; message: string }>(`/api/appointments/${apptId}/cancel`, {
+        method: 'PATCH',
+      });
+      setBookings((prev) => prev.map((b) => (b.id === apptId ? res.appointment : b)));
+      toast.success(res.message);
+    } catch (err) {
+      setBookings(prevBookings);
+      toast.error(err instanceof Error ? err.message : 'Could not cancel booking.');
+    }
+  };
+
   const pendingDoctorsCount = doctors.filter((d) => d.verificationStatus === 'Pending').length;
+  const filteredBookings =
+    bookingFilter === 'all' ? bookings : bookings.filter((b) => b.status === bookingFilter);
   const filteredTx = txFilter === 'all' ? transactions : transactions.filter((t) => t.status === txFilter);
 
   return (
     <DashboardShell
       allowedRoles={['admin']}
       title="MeridianMD Admin Control Center"
-      subtitle="Verify specialist medical licenses, manage departments & user roles, and audit platform revenue."
+      subtitle="Verify specialist medical licenses, manage departments & user roles, oversee bookings, and audit platform revenue."
       activeTab={activeTab}
       onTabChange={setActiveTab}
       navItems={[
         { id: 'overview', label: 'Global Analytics', icon: BarChart3 },
         { id: 'doctors', label: 'Doctor Verification', icon: ShieldCheck, badge: pendingDoctorsCount },
+        { id: 'bookings', label: 'All Bookings', icon: CalendarCheck, badge: bookings.length },
         { id: 'users', label: 'Users & Departments', icon: Users },
         { id: 'transactions', label: 'Transaction Audit', icon: CreditCard },
       ]}
@@ -468,6 +492,96 @@ function AdminDashboardInner() {
             </div>
           </section>
         </div>
+      )}
+
+      {/* All System Bookings Tab */}
+      {activeTab === 'bookings' && (
+        <section className="cs-surface overflow-hidden rounded-3xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-6 py-4">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">
+                All System Bookings ({filteredBookings.length})
+              </h2>
+              <p className="text-xs text-[var(--color-muted)]">
+                Platform-wide consultation schedule across every verified specialist and patient.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {['all', 'Pending', 'Confirmed', 'In-Progress', 'Completed', 'Cancelled'].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setBookingFilter(s)}
+                  className={`rounded-lg px-3 py-1 text-xs font-semibold ${
+                    bookingFilter === s
+                      ? 'bg-[var(--color-pine)] text-white dark:bg-[#8ed462] dark:text-[#071917]'
+                      : 'border border-[var(--color-border)] text-[var(--color-muted)]'
+                  }`}
+                >
+                  {s === 'all' ? 'All' : s}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-[var(--color-border)] bg-[var(--color-canvas)] text-xs text-[var(--color-muted)]">
+                <tr>
+                  <th className="px-5 py-3 font-semibold">Ref &amp; Schedule</th>
+                  <th className="px-5 py-3 font-semibold">Patient</th>
+                  <th className="px-5 py-3 font-semibold">Specialist</th>
+                  <th className="px-5 py-3 font-semibold">Fee</th>
+                  <th className="px-5 py-3 font-semibold">Status</th>
+                  <th className="px-5 py-3 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--color-border)]">
+                {filteredBookings.map((b) => (
+                  <tr key={b.id}>
+                    <td className="px-5 py-3">
+                      <p className="tabular-mono text-xs font-bold text-[var(--color-ink)]">{b.bookingRef}</p>
+                      <p className="tabular-mono text-xs text-[var(--color-muted)]">
+                        {b.date} • {b.timeSlot}
+                      </p>
+                    </td>
+                    <td className="px-5 py-3">
+                      <p className="font-medium text-[var(--color-ink)]">{b.patientName}</p>
+                      <p className="text-xs text-[var(--color-muted)]">{b.patientEmail}</p>
+                    </td>
+                    <td className="px-5 py-3">
+                      <p className="font-medium text-[var(--color-ink)]">{b.doctorName}</p>
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {b.department} • {b.mode}
+                      </p>
+                    </td>
+                    <td className="tabular-mono px-5 py-3 font-bold text-[var(--color-ink)]">
+                      ৳{b.fee.toLocaleString()}
+                    </td>
+                    <td className="px-5 py-3">
+                      <div className="flex flex-wrap gap-1">
+                        <StatusBadge status={b.status} />
+                        <StatusBadge status={b.paymentStatus} />
+                      </div>
+                    </td>
+                    <td className="px-5 py-3 text-right">
+                      {!['Completed', 'Cancelled'].includes(b.status) ? (
+                        <button
+                          type="button"
+                          onClick={() => handleAdminCancelBooking(b.id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+                        >
+                          <XCircle className="h-3.5 w-3.5" /> Cancel
+                        </button>
+                      ) : (
+                        <span className="text-xs text-[var(--color-muted)]">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
 
       {/* Transaction Audit Tab */}

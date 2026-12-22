@@ -71,7 +71,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
     user?.role === 'operator'
       ? '/dashboard/operator?tab=queue'
       : user?.role === 'admin'
-        ? '/dashboard/admin?tab=doctors'
+        ? '/dashboard/admin?tab=bookings'
         : '/dashboard/patient?tab=appointments';
 
   return (
@@ -189,7 +189,11 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                       className="flex items-center gap-2.5 rounded-2xl px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
                     >
                       <CalendarClock className="h-4 w-4 text-[#ff705d]" />
-                      {user.role === 'operator' ? 'Schedule Queue' : 'My Appointments'}
+                      {user.role === 'operator'
+                        ? 'Schedule Queue'
+                        : user.role === 'admin'
+                          ? 'All Bookings'
+                          : 'My Appointments'}
                     </Link>
                     <Link
                       href="/profile"

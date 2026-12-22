@@ -18,7 +18,7 @@
 ## Key Features
 - **Public Discovery:** Animated Hero search banner, dynamic Featured Medical Specialists, interactive Department explorer, 4-step workflow, Trust Metrics + Patient Testimonial slider, Clinics & Departments directory, About Us, and Contact page with interactive OpenStreetMap & support ticket submission.
 - **Compound Search & Pagination (`/specialists`):** Multi-field filtering by keyword, department, city/location, min/max consultation fee, and consultation mode (`In-Person` / `Online`) with sorting and server-side pagination.
-- **CareSync AI Health Assistant (`/ai-assistant`):** Google Gemini-powered symptom triage with urgency indicators, clinical safety disclaimers, care preparation tips, and live clickable specialist recommendations fetched from MongoDB.
+- **MeridianMD AI Health Assistant (`/ai-assistant`):** Google Gemini-powered symptom triage with urgency indicators, clinical safety disclaimers, care preparation tips, and live clickable specialist recommendations fetched from MongoDB.
 - **BetterAuth + Google OAuth + Role-Based Portals:**
   - **Patient Portal (`/dashboard/patient`):** Appointment tracking (`Pending`, `Confirmed`, `In-Progress`, `Completed`, `Cancelled`), real-time pending cancellation, Stripe checkout, Payment History with PDF Invoices, Digital Prescription PDF downloads, Consultation Reviews, and Saved Specialists Wishlist.
   - **Specialist / Operator Portal (`/dashboard/operator`):** Schedule & Slot manager (overlap-proof, session-injected metadata), Patient Queue with symptom logs, attendance, status progression, Digital Prescription builder, Clinical Profile + ImgBB license upload, and MongoDB Aggregation Analytics charts.
@@ -29,6 +29,6 @@
 ```bash
 npm install
 cp .env.example .env.local
-# Ensure NEXT_PUBLIC_API_URL points to your running CareSync-Server (default http://localhost:5000)
+# Ensure NEXT_PUBLIC_API_URL points to your running MeridianMD-Server (default http://localhost:5000)
 npm run dev
 ```

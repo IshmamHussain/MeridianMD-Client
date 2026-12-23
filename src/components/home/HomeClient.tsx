@@ -469,7 +469,7 @@ export function HomeClient({ initialData }: { initialData?: HomeInitialData }) {
         </section>
 
         {/* Extra Section 1: How MeridianMD Works (4-Step Workflow) */}
-        <section className="border-y border-[var(--color-border)] bg-[var(--color-surface)]/70 py-16">
+        <section id="how-it-works" className="scroll-mt-20 border-y border-[var(--color-border)] bg-[var(--color-surface)]/70 py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <WavyCoastDivider label="How MeridianMD Works" />
             <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-[var(--color-muted)] sm:text-base">

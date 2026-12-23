@@ -53,7 +53,7 @@ export function Footer() {
               <li><Link href="/specialists" className="hover:text-[#f5e211]">Find Specialists</Link></li>
               <li><Link href="/clinics" className="hover:text-[#f5e211]">Clinics &amp; Departments</Link></li>
               <li><Link href="/ai-assistant" className="hover:text-[#f5e211]">AI Health Assistant</Link></li>
-              <li><Link href="/how-it-works" className="hover:text-[#f5e211]">How MeridianMD Works</Link></li>
+              <li><Link href="/#how-it-works" className="hover:text-[#f5e211]">How MeridianMD Works</Link></li>
             </ul>
           </div>
 

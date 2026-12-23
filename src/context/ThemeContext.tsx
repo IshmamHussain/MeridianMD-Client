@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 type Theme = 'light' | 'dark';
 
@@ -14,21 +15,43 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'caresync-theme';
 
-function triggerGlassRipple(x: number, y: number, isDark: boolean) {
-  const el = document.createElement('div');
-  el.className = 'theme-glass-ripple';
-  el.style.setProperty('--tx', `${x}px`);
-  el.style.setProperty('--ty', `${y}px`);
-  el.style.setProperty(
-    '--ripple-tint',
-    isDark ? 'rgba(142, 212, 98, 0.16)' : 'rgba(245, 226, 17, 0.22)'
+function launchGlassLensRing(x: number, y: number, endRadius: number, toDark: boolean) {
+  const ring = document.createElement('div');
+  ring.className = 'theme-glass-lens';
+  const size = Math.ceil(endRadius * 2);
+  ring.style.width = `${size}px`;
+  ring.style.height = `${size}px`;
+  ring.style.left = `${x - endRadius}px`;
+  ring.style.top = `${y - endRadius}px`;
+  ring.style.setProperty(
+    '--lens-edge',
+    toDark ? 'rgba(142, 212, 98, 0.42)' : 'rgba(245, 226, 17, 0.52)'
   );
-  document.body.appendChild(el);
-  el.addEventListener('animationend', () => el.remove(), { once: true });
+  ring.style.setProperty(
+    '--lens-glow',
+    toDark ? 'rgba(104, 185, 106, 0.14)' : 'rgba(255, 253, 247, 0.28)'
+  );
+  document.body.appendChild(ring);
+
+  const anim = ring.animate(
+    [
+      { transform: 'scale(0.01)', opacity: 0.9 },
+      { transform: 'scale(0.55)', opacity: 0.65, offset: 0.45 },
+      { transform: 'scale(1.04)', opacity: 0 },
+    ],
+    {
+      duration: 500,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fill: 'forwards',
+    }
+  );
+  anim.onfinish = () => ring.remove();
+  anim.oncancel = () => ring.remove();
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
+  const transitionActiveRef = useRef(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
@@ -39,9 +62,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const applyTheme = (next: Theme) => {
-    setThemeState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
     document.documentElement.classList.toggle('dark', next === 'dark');
+    setThemeState(next);
   };
 
   const setTheme = (next: Theme) => {
@@ -52,7 +75,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reducedMotion) {
+    if (reducedMotion || transitionActiveRef.current) {
       applyTheme(next);
       return;
     }
@@ -66,16 +89,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     );
 
     const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+      startViewTransition?: (cb: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+      };
     };
 
     if (typeof doc.startViewTransition === 'function') {
-      triggerGlassRipple(x, y, next === 'dark');
+      transitionActiveRef.current = true;
       const transition = doc.startViewTransition(() => {
-        applyTheme(next);
+        flushSync(() => {
+          applyTheme(next);
+        });
       });
+
       transition.ready
         .then(() => {
+          launchGlassLensRing(x, y, endRadius, next === 'dark');
           document.documentElement.animate(
             {
               clipPath: [
@@ -84,20 +114,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               ],
             },
             {
-              duration: 580,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              duration: 480,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
               pseudoElement: '::view-transition-new(root)',
             }
           );
         })
         .catch(() => {});
+
+      transition.finished.finally(() => {
+        transitionActiveRef.current = false;
+      });
     } else {
-      triggerGlassRipple(x, y, next === 'dark');
-      document.documentElement.classList.add('theme-glass-fallback');
+      document.documentElement.classList.add('theme-smooth-fallback');
       applyTheme(next);
       window.setTimeout(() => {
-        document.documentElement.classList.remove('theme-glass-fallback');
-      }, 420);
+        document.documentElement.classList.remove('theme-smooth-fallback');
+      }, 280);
     }
   };
 

@@ -374,9 +374,9 @@ function OperatorDashboardInner() {
               {analytics && analytics.monthlyVolume.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={analytics.monthlyVolume}>
-                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                    <XAxis dataKey="month" fontSize={12} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.5} />
+                    <XAxis dataKey="month" tick={{ fill: 'var(--color-muted)', fontSize: 12 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
+                    <YAxis tick={{ fill: 'var(--color-muted)', fontSize: 12 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
                     <Tooltip
                       cursor={{ fill: 'rgba(104, 185, 106, 0.12)' }}
                       contentStyle={{
@@ -387,6 +387,7 @@ function OperatorDashboardInner() {
                         fontSize: '12px',
                       }}
                       labelStyle={{ color: 'var(--color-ink)', fontWeight: 700 }}
+                      itemStyle={{ color: 'var(--color-ink)' }}
                     />
                     <Bar dataKey="revenue" name="Revenue (BDT)" fill="#68b96a" radius={[6, 6, 0, 0]} />
                     <Bar dataKey="appointments" name="Appointments" fill="#ff705d" radius={[6, 6, 0, 0]} />

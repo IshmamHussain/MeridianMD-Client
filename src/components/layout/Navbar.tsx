@@ -118,11 +118,15 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
           <button
             type="button"
             onClick={(e) => toggleTheme(e)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] backdrop-blur-xs transition-all duration-200 hover:bg-[var(--color-surface-elevated)] active:scale-95 dark:border-[var(--color-border)]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] backdrop-blur-xs transition-transform duration-150 hover:bg-[var(--color-surface-elevated)] active:scale-92 dark:border-[var(--color-border)]"
             aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-[#f5e211]" /> : <Moon className="h-4 w-4" />}
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[#f5e211] transition-transform duration-300" />
+            ) : (
+              <Moon className="h-4 w-4 transition-transform duration-300" />
+            )}
           </button>
 
           {loading ? (
@@ -131,7 +135,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
             <div className="hidden items-center gap-2.5 sm:flex">
               <Link
                 href="/login"
-                className="rounded-full border border-[#2c2e2a] bg-transparent px-5 py-2 text-sm font-semibold text-[#2c2e2a] transition-colors hover:bg-[#2c2e2a]/10 dark:border-[var(--color-ink)] dark:text-[var(--color-ink)]"
+                className="rounded-full border border-[#2c2e2a] bg-transparent px-5 py-2 text-sm font-semibold text-[#2c2e2a] transition-colors hover:bg-[#2c2e2a]/10 dark:border-[var(--color-ink)] dark:text-[var(--color-ink)] dark:hover:bg-white/10"
               >
                 Login
               </Link>
@@ -220,7 +224,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)] text-[var(--color-ink)] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)] text-[var(--color-ink)] dark:border-[var(--color-border)] lg:hidden"
             aria-label="Toggle mobile menu"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

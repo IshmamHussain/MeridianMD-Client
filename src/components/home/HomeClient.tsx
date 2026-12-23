@@ -341,7 +341,7 @@ export function HomeClient({ initialData }: { initialData?: HomeInitialData }) {
                 <div className="absolute -inset-4 rounded-[46%_54%_48%_52%/44%_50%_50%_56%] bg-[#68b96a] dark:bg-[#2a542d] lg:hidden" />
 
                 <div
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece6d5]"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece6d5] dark:bg-[#1f2921]"
                   style={{ clipPath: 'url(#meridian-hero-pebble)' }}
                 >
                   <Image

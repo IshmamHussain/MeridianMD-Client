@@ -267,9 +267,9 @@ function AdminDashboardInner() {
               <div className="mt-5 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={analytics?.monthlyRevenue || []}>
-                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                    <XAxis dataKey="month" fontSize={12} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.5} />
+                    <XAxis dataKey="month" tick={{ fill: 'var(--color-muted)', fontSize: 12 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
+                    <YAxis tick={{ fill: 'var(--color-muted)', fontSize: 12 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
                     <Tooltip
                       cursor={{ fill: 'rgba(104, 185, 106, 0.12)' }}
                       contentStyle={{
@@ -293,9 +293,9 @@ function AdminDashboardInner() {
               <div className="mt-5 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={analytics?.topSpecialties || []}>
-                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                    <XAxis dataKey="department" fontSize={11} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.5} />
+                    <XAxis dataKey="department" tick={{ fill: 'var(--color-muted)', fontSize: 11 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
+                    <YAxis tick={{ fill: 'var(--color-muted)', fontSize: 12 }} axisLine={{ stroke: 'var(--color-border)' }} tickLine={false} />
                     <Tooltip
                       cursor={{ fill: 'rgba(255, 112, 93, 0.12)' }}
                       contentStyle={{
@@ -709,7 +709,7 @@ function AdminDashboardInner() {
                   className="max-h-72 w-full rounded-2xl border border-[var(--color-border)] object-cover"
                 />
               ) : (
-                <div className="flex items-center gap-2 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">
+                <div className="flex items-center gap-2 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                   <ShieldAlert className="h-4 w-4" />
                   No license scan uploaded yet.
                 </div>
@@ -724,7 +724,7 @@ function AdminDashboardInner() {
                 <button
                   type="button"
                   onClick={() => handleVerifyDoctor(inspectDoctor.id, { verificationStatus: 'Rejected', isVerified: false })}
-                  className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800"
+                  className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-950/80"
                 >
                   Reject Application
                 </button>

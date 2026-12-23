@@ -194,9 +194,10 @@ export function DashboardShell({
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)]"
-              aria-label="Toggle color theme"
+              onClick={(e) => toggleTheme(e)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] transition-transform duration-150 hover:bg-[var(--color-canvas-deep)] active:scale-92"
+              aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
             >
               {theme === 'dark' ? <Sun className="h-4 w-4 text-[#f5e211]" /> : <Moon className="h-4 w-4" />}
             </button>

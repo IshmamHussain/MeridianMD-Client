@@ -270,8 +270,19 @@ function AdminDashboardInner() {
                     <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
-                    <Tooltip />
-                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#232822" radius={[6, 6, 0, 0]} />
+                    <Tooltip
+                      cursor={{ fill: 'rgba(104, 185, 106, 0.12)' }}
+                      contentStyle={{
+                        backgroundColor: 'var(--color-surface-elevated)',
+                        borderColor: 'var(--color-border)',
+                        borderRadius: '12px',
+                        color: 'var(--color-ink)',
+                        fontSize: '12px',
+                      }}
+                      labelStyle={{ color: 'var(--color-ink)', fontWeight: 700 }}
+                      itemStyle={{ color: 'var(--color-pine)' }}
+                    />
+                    <Bar dataKey="revenue" name="Revenue (BDT)" fill="#68b96a" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -285,7 +296,18 @@ function AdminDashboardInner() {
                     <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                     <XAxis dataKey="department" fontSize={11} />
                     <YAxis fontSize={12} />
-                    <Tooltip />
+                    <Tooltip
+                      cursor={{ fill: 'rgba(255, 112, 93, 0.12)' }}
+                      contentStyle={{
+                        backgroundColor: 'var(--color-surface-elevated)',
+                        borderColor: 'var(--color-border)',
+                        borderRadius: '12px',
+                        color: 'var(--color-ink)',
+                        fontSize: '12px',
+                      }}
+                      labelStyle={{ color: 'var(--color-ink)', fontWeight: 700 }}
+                      itemStyle={{ color: '#ff705d' }}
+                    />
                     <Bar dataKey="bookings" name="Bookings" fill="#ff705d" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

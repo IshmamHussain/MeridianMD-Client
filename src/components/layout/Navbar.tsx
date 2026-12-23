@@ -117,8 +117,8 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={toggleTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-elevated)] dark:border-[var(--color-border)]"
+            onClick={(e) => toggleTheme(e)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] backdrop-blur-xs transition-all duration-200 hover:bg-[var(--color-surface-elevated)] active:scale-95 dark:border-[var(--color-border)]"
             aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
           >

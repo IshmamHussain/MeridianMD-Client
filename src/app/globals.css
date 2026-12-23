@@ -98,6 +98,64 @@ h4,
   font-variant-numeric: tabular-nums;
 }
 
+/* Glassy circular View Transition when toggling Dark / Light theme */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  filter: drop-shadow(0 0 28px rgba(104, 185, 106, 0.28));
+}
+
+.theme-glass-ripple {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--tx, 90%) var(--ty, 40px),
+    var(--ripple-tint, rgba(142, 212, 98, 0.16)) 0%,
+    rgba(255, 255, 255, 0.1) 24%,
+    transparent 62%
+  );
+  backdrop-filter: blur(8px) saturate(135%);
+  -webkit-backdrop-filter: blur(8px) saturate(135%);
+  animation: theme-glass-sweep 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-glass-sweep {
+  0% {
+    opacity: 0.95;
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.theme-glass-fallback,
+.theme-glass-fallback body,
+.theme-glass-fallback * {
+  transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms ease,
+    border-color 300ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-glass-ripple {
+    display: none;
+  }
+}
+
 ::selection {
   background-color: var(--color-sun);
   color: #2c2e2a;

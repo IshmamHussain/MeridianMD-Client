@@ -25,6 +25,11 @@ import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 import type { Appointment, Doctor, ReviewItem, SlotItem } from '@/lib/types';
 
+function isSlotPastLocal(dateStr: string, startTime: string): boolean {
+  const slotDt = new Date(`${dateStr}T${startTime}:00`);
+  return !Number.isNaN(slotDt.getTime()) && slotDt.getTime() <= Date.now();
+}
+
 export default function SpecialistDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
@@ -56,11 +61,12 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
           { auth: false }
         );
         if (!active) return;
+        const liveSlots = (res.slots || []).filter((s) => !isSlotPastLocal(s.date, s.startTime));
         setDoctor(res.doctor);
-        setSlots(res.slots || []);
+        setSlots(liveSlots);
         setReviews(res.reviews || []);
-        const firstDate = res.slots?.[0]?.date || '';
-        setSelectedDate(firstDate);
+        const firstAvailable = liveSlots.find((s) => !s.isBooked) || liveSlots[0];
+        setSelectedDate(firstAvailable?.date || '');
       } catch (err) {
         toast.error(err instanceof Error ? err.message : 'Unable to load specialist profile.');
       } finally {
@@ -90,6 +96,10 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
     }
     if (!selectedSlot) {
       toast.error('Please select an available time slot first.');
+      return;
+    }
+    if (isSlotPastLocal(selectedSlot.date, selectedSlot.startTime)) {
+      toast.error('That consultation time has already passed. Please choose an upcoming slot.');
       return;
     }
     if (symptoms.trim().length < 3) {
@@ -332,15 +342,17 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
                     </label>
                     <div className="grid grid-cols-2 gap-2.5">
                       {slotsForDate.map((slot) => {
-                        const selected = selectedSlotId === slot.id;
+                        const isPast = isSlotPastLocal(slot.date, slot.startTime);
+                        const unavailable = slot.isBooked || isPast;
+                        const selected = selectedSlotId === slot.id && !unavailable;
                         return (
                           <button
                             key={slot.id}
                             type="button"
-                            disabled={slot.isBooked}
+                            disabled={unavailable}
                             onClick={() => setSelectedSlotId(slot.id)}
                             className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
-                              slot.isBooked
+                              unavailable
                                 ? 'cursor-not-allowed border-[var(--color-border)] bg-[var(--color-canvas-deep)] opacity-55'
                                 : selected
                                   ? 'border-[var(--color-pine)] bg-[var(--color-pine-soft)] ring-1 ring-[var(--color-pine)]'
@@ -356,7 +368,7 @@ export default function SpecialistDetailPage({ params }: { params: Promise<{ id:
                               ) : (
                                 <MapPin className="h-3 w-3 text-[var(--color-copper)]" />
                               )}
-                              {slot.isBooked ? 'Booked' : slot.mode}
+                              {slot.isBooked ? 'Booked' : isPast ? 'Passed' : slot.mode}
                             </span>
                           </button>
                         );

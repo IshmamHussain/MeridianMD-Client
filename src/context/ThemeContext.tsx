@@ -15,40 +15,6 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'caresync-theme';
 
-function launchGlassLensRing(x: number, y: number, endRadius: number, toDark: boolean) {
-  const ring = document.createElement('div');
-  ring.className = 'theme-glass-lens';
-  const size = Math.ceil(endRadius * 2);
-  ring.style.width = `${size}px`;
-  ring.style.height = `${size}px`;
-  ring.style.left = `${x - endRadius}px`;
-  ring.style.top = `${y - endRadius}px`;
-  ring.style.setProperty(
-    '--lens-edge',
-    toDark ? 'rgba(142, 212, 98, 0.42)' : 'rgba(245, 226, 17, 0.52)'
-  );
-  ring.style.setProperty(
-    '--lens-glow',
-    toDark ? 'rgba(104, 185, 106, 0.14)' : 'rgba(255, 253, 247, 0.28)'
-  );
-  document.body.appendChild(ring);
-
-  const anim = ring.animate(
-    [
-      { transform: 'scale(0.01)', opacity: 0.9 },
-      { transform: 'scale(0.55)', opacity: 0.65, offset: 0.45 },
-      { transform: 'scale(1.04)', opacity: 0 },
-    ],
-    {
-      duration: 500,
-      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      fill: 'forwards',
-    }
-  );
-  anim.onfinish = () => ring.remove();
-  anim.oncancel = () => ring.remove();
-}
-
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
   const transitionActiveRef = useRef(false);
@@ -68,26 +34,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const setTheme = (next: Theme) => {
-    applyTheme(next);
-  };
-
-  const toggleTheme = (e?: React.MouseEvent<HTMLElement>) => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    if (next === theme) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reducedMotion || transitionActiveRef.current) {
-      applyTheme(next);
-      return;
-    }
-
-    const rect = e?.currentTarget?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
-    const y = rect ? rect.top + rect.height / 2 : 36;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => {
         ready: Promise<void>;
@@ -95,46 +43,53 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       };
     };
 
-    if (typeof doc.startViewTransition === 'function') {
-      transitionActiveRef.current = true;
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme(next);
-        });
-      });
-
-      transition.ready
-        .then(() => {
-          launchGlassLensRing(x, y, endRadius, next === 'dark');
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 480,
-              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-              pseudoElement: '::view-transition-new(root)',
-            }
-          );
-        })
-        .catch(() => {});
-
-      transition.finished.finally(() => {
-        transitionActiveRef.current = false;
-      });
-    } else {
-      document.documentElement.classList.add('theme-smooth-fallback');
+    if (reducedMotion || transitionActiveRef.current || typeof doc.startViewTransition !== 'function') {
       applyTheme(next);
-      window.setTimeout(() => {
-        document.documentElement.classList.remove('theme-smooth-fallback');
-      }, 280);
+      return;
     }
+
+    // Moving left to Dark -> Right-to-Left sweep; moving right to Light -> Left-to-Right sweep
+    const toDark = next === 'dark';
+    transitionActiveRef.current = true;
+
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
+        applyTheme(next);
+      });
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: toDark
+              ? ['inset(0 0 0 100%)', 'inset(0 0 0 0%)']
+              : ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'],
+          },
+          {
+            duration: 420,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'forwards',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
+
+    transition.finished.finally(() => {
+      transitionActiveRef.current = false;
+    });
   };
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>{children}</ThemeContext.Provider>;
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

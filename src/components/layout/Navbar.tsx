@@ -9,14 +9,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
-  Sun,
   UserCog,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useTheme } from '@/context/ThemeContext';
 import { CareSyncLogo } from '@/components/ui/StatusBadge';
+import { ThemeSlider } from '@/components/ui/ThemeSlider';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -36,7 +34,6 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, loading, logout, getDashboardPath } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -115,19 +112,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={(e) => toggleTheme(e)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2c2e2a]/25 bg-[var(--color-surface)]/85 text-[var(--color-ink)] backdrop-blur-xs transition-transform duration-150 hover:bg-[var(--color-surface-elevated)] active:scale-92 dark:border-[var(--color-border)]"
-            aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[#f5e211] transition-transform duration-300" />
-            ) : (
-              <Moon className="h-4 w-4 transition-transform duration-300" />
-            )}
-          </button>
+          <ThemeSlider />
 
           {loading ? (
             <div className="h-10 w-28 animate-pulse rounded-full bg-[var(--color-canvas-deep)]" />
@@ -135,7 +120,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
             <div className="hidden items-center gap-2.5 sm:flex">
               <Link
                 href="/login"
-                className="rounded-full border border-[#2c2e2a] bg-transparent px-5 py-2 text-sm font-semibold text-[#2c2e2a] transition-colors hover:bg-[#2c2e2a]/10 dark:border-[var(--color-ink)] dark:text-[var(--color-ink)] dark:hover:bg-white/10"
+                className="rounded-full border border-[#2c2e2a]/80 bg-[var(--color-surface)] px-5 py-2 text-sm font-semibold text-[var(--color-ink)] shadow-xs transition-colors hover:bg-[var(--color-surface-elevated)] dark:border-[var(--color-border-strong)] dark:hover:bg-[var(--color-canvas-deep)]"
               >
                 Login
               </Link>

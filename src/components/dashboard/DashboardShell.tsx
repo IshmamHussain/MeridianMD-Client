@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Home, LogOut, Menu, Moon, Sun, UserCog, X } from 'lucide-react';
+import { Home, LogOut, Menu, UserCog, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useTheme } from '@/context/ThemeContext';
 import { CareSyncLogo } from '@/components/ui/StatusBadge';
+import { ThemeSlider } from '@/components/ui/ThemeSlider';
 import type { UserRole } from '@/lib/types';
 
 export interface DashboardNavItem {
@@ -37,7 +37,6 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const router = useRouter();
   const { user, loading, logout, getDashboardPath } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -192,15 +191,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={(e) => toggleTheme(e)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-ink)] transition-transform duration-150 hover:bg-[var(--color-canvas-deep)] active:scale-92"
-              aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Daylight mode' : 'Dark mode'}
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-[#f5e211]" /> : <Moon className="h-4 w-4" />}
-            </button>
+            <ThemeSlider compact />
             <Link
               href="/specialists"
               className="hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-4 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-canvas-deep)] sm:inline-block"
